@@ -958,5 +958,15 @@
   "bytes": 50338,
   "lines": 602,
   "note": "Syntes COR · SXKEEP + SXSEC  v1.0.0  (0.0.9)"
+ },
+ {
+  "order": 97,
+  "file": "modules/097-sx-rsi.js",
+  "tag": "script",
+  "id": "sx-rsi",
+  "srcLine": null,
+  "bytes": 36980,
+  "lines": 391,
+  "note": "Unvirtuall · SINTES CORE · RSI ENGINE v1.0.0 «ИСПОЛНЯЕМЫЙ МИНИМУМ» (0.1.2)"
  }
 ]

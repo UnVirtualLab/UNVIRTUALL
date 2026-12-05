@@ -104,7 +104,7 @@
     var r = document.createElement('div');
     r.id = 'sx-intro';
     r.setAttribute('role', 'img');
-    r.setAttribute('aria-label', 'Unvirtuall · Sintes Core 0.1.1');
+    r.setAttribute('aria-label', 'Unvirtuall · Sintes Core 0.1.2');
     r.innerHTML =
       '<canvas id="sx-intro-cv"></canvas>' +
       '<div class="sx-type">' +
