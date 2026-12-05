@@ -1,0 +1,14 @@
+
+.home-avatar .av-wrap{isolation:isolate}
+.sx-cosmic-avatar{position:absolute;left:50%;top:50%;width:74%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;object-fit:cover;z-index:5;pointer-events:none;filter:drop-shadow(0 0 9px #00dfff88);animation:sx-cosmic-idle 5s ease-in-out infinite;transition:filter .4s ease}
+.sx-cosmic-avatar[data-state="thinking"],.sx-cosmic-avatar[data-state="streaming"]{animation:sx-cosmic-think 1.5s ease-in-out infinite;filter:drop-shadow(0 0 22px #bc48ff) saturate(1.25)}
+.sx-cosmic-avatar[data-state="listening"]{animation:sx-cosmic-listen 1.1s ease-in-out infinite;filter:drop-shadow(0 0 22px #00f5ff)}
+.sx-cosmic-avatar[data-state="speaking"]{animation:sx-cosmic-think .75s ease-in-out infinite;filter:drop-shadow(0 0 22px #ff54ed)}
+.sx-cosmic-avatar[data-state="success"]{filter:drop-shadow(0 0 32px #00ff99) brightness(1.25)}
+.sx-cosmic-avatar[data-state="error"]{filter:drop-shadow(0 0 20px #ff4444) saturate(.6)}
+@keyframes sx-cosmic-idle{0%,100%{transform:translate(-50%,-50%) scale(.985);opacity:.94}50%{transform:translate(-50%,-50%) scale(1.015);opacity:1}}
+@keyframes sx-cosmic-think{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.07)}}
+@keyframes sx-cosmic-listen{0%,100%{transform:translate(-50%,-50%) scale(.98)}50%{transform:translate(-50%,-50%) scale(1.045)}}
+html.sx-cosmic-on .home-avatar .sxorb-cv,html.sx-cosmic-on .home-avatar .sxorb-ov{opacity:0!important}
+html.sx-cosmic-on .home-avatar #av-sphere:not(.has-photo){opacity:0!important}
+@media(prefers-reduced-motion:reduce){.sx-cosmic-avatar{animation:none!important}}

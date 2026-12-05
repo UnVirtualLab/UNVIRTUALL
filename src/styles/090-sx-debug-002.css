@@ -1,0 +1,11 @@
+
+/* ═══ SYNTHES CORE 0.0.2 · DEBUG FIXES (CSS) ═══
+   05 Класичний інтерфейс: панель sx2 не налазить на класичну шапку; кнопка повернення; док із 7 розділів — в один ряд. */
+html:not(.sx2) #sx2-bar{display:none!important}
+#sx2-back{display:none}
+html:not(.sx2) #sx2-back{display:inline-flex;align-items:center;gap:6px;margin-right:8px;padding:7px 11px;min-height:36px;border-radius:12px;
+  border:1px solid #2bd4d966;background:#0e1620;color:#5ee7ff;font:600 12px/1 'Exo 2',sans-serif;cursor:pointer;white-space:nowrap;flex:none}
+html:not(.sx2) #sx2-back>span:first-child{font-size:15px}
+@media (max-width:560px){html:not(.sx2) #sx2-back .t{display:none}html:not(.sx2) #sx2-back{padding:7px 10px}}
+.canon-dock[data-i1="1"]{grid-template-columns:repeat(7,minmax(0,1fr))}
+html.sxd .canon-dock[data-i1="1"] button svg{width:44px;padding:5px 11px}

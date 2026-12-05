@@ -1,0 +1,19 @@
+
+/* SYNTHES ONE 2.6.0 — SYSTEM / ADMINISTRATOR migration shell */
+#tab-settings.sx26-admin .prov-hd{cursor:default}
+#tab-settings.sx26-admin .prov-hd .sw{display:none!important}
+#tab-settings.sx26-admin .prov-bd .prov-row:has(#pk-openai),
+#tab-settings.sx26-admin .prov-bd .prov-row:has([id^="pk-"]),
+#tab-settings.sx26-admin .prov-bd .prov-row:has([id^="pu-"]){display:none!important}
+#tab-settings.sx26-admin .prov-bd .prov-row:has(input[list^="ml-"]){display:none!important}
+#tab-settings.sx26-admin .prov-bd .prov-row:has(select){display:none!important}
+#tab-settings.sx26-admin .prov-act .btn{display:none!important}
+#tab-settings.sx26-admin .prov-nm b{display:none!important}
+#tab-settings.sx26-admin .prov-bd{display:block!important}
+#tab-settings.sx26-admin .prov-doc{opacity:.55}
+.sx26-admin-card{border:1px solid rgba(0,245,255,.18);background:rgba(0,245,255,.025);padding:14px;margin:0 0 16px}
+.sx26-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
+.sx26-cell{border:1px solid rgba(255,255,255,.08);padding:9px 10px;font-family:var(--mono);font-size:10px;line-height:1.55}
+.sx26-cell b{display:block;color:var(--c);font-size:9px;letter-spacing:1px;margin-bottom:3px}
+.sx26-note{font-size:11px;line-height:1.65;color:rgba(255,255,255,.55);margin-top:10px}
+.sx26-badge{display:inline-block;border:1px solid rgba(0,255,136,.28);color:var(--g);padding:2px 6px;font:9px var(--mono);letter-spacing:.7px}

@@ -1,0 +1,4 @@
+
+.sx-cosmic-avatar{--sx-activity:.18;filter:drop-shadow(0 0 calc(8px + 28px * var(--sx-activity)) rgba(96,135,255,.9)) brightness(calc(1 + .24 * var(--sx-activity)));transition:filter .2s ease}
+.sx-cosmic-avatar[data-state="thinking"],.sx-cosmic-avatar[data-state="streaming"]{filter:drop-shadow(0 0 calc(12px + 32px * var(--sx-activity)) #bc48ff) brightness(calc(1 + .3 * var(--sx-activity)))}
+.sx-cosmic-avatar[data-state="error"]{filter:drop-shadow(0 0 24px #ff4444)}

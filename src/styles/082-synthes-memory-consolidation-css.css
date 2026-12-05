@@ -1,0 +1,29 @@
+
+#sx-memory-consolidation{margin:18px 0;padding:15px;border:1px solid rgba(168,85,247,.28);border-radius:13px;background:rgba(10,8,24,.45);color:rgba(255,255,255,.86);font-size:12px;line-height:1.55}
+#sx-memory-consolidation .mc-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;color:#c4a5fd;font:700 11px var(--mono,monospace)}
+#sx-memory-consolidation button{border:1px solid rgba(168,85,247,.4);border-radius:8px;background:transparent;color:inherit;padding:8px 10px;cursor:pointer;font:10px var(--mono,monospace)}
+#sx-memory-consolidation p{margin:8px 0;color:rgba(255,255,255,.65)}
+#sx-memory-consolidation .mc-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0}
+#sx-memory-consolidation .mc-stats span{border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:8px;text-align:center;font-size:9px;color:rgba(255,255,255,.5)}
+#sx-memory-consolidation .mc-stats b{display:block;font-size:17px;color:#fff}
+#sx-memory-consolidation .mc-item{padding:10px;margin:8px 0;background:rgba(255,255,255,.035);border-left:2px solid #a78bfa;overflow-wrap:anywhere}
+#sx-memory-consolidation .mc-item small{color:rgba(255,255,255,.45)}#sx-memory-consolidation .mc-action{color:#c4b5fd;font-size:10px}
+#sx-memory-consolidation .mc-foot{margin:12px 0;color:rgba(255,255,255,.45);font-size:10px}
+@media(max-width:520px){#sx-memory-consolidation .mc-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* FIX 2.2.1 · единый стиль раздела «Памʼять» (действует при html.sx2-mem) */
+html.sx2.sx2-mem #sx-memory-consolidation,html.sx2.sx2-mem #mem7-inspector-host{margin:22px 0 0!important;padding:18px 0 0!important;border:0!important;border-top:1px solid var(--sx2-line,#262d45)!important;border-radius:0!important;background:none!important;font-family:'Exo 2',var(--body,sans-serif)!important;color:var(--sx2-txt,#e9ecf8)!important}
+html.sx2.sx2-mem #sx-memory-consolidation .mc-head b,html.sx2.sx2-mem #mem7-inspector-host .mi-title{font:800 19px/1.25 'Exo 2',sans-serif!important;letter-spacing:.2px!important;color:var(--sx2-txt,#e9ecf8)!important;text-transform:none!important}
+html.sx2.sx2-mem #sx-memory-consolidation button,html.sx2.sx2-mem #mem7-inspector-host .mi-btn{font:600 14px/1 'Exo 2',sans-serif!important;letter-spacing:.2px!important;border-radius:14px!important;padding:12px 16px!important;min-height:44px!important;background:#1a2238!important;border:1px solid #2f3a5c!important;color:var(--sx2-txt,#e9ecf8)!important;text-transform:none!important}
+html.sx2.sx2-mem #sx-memory-consolidation p,html.sx2.sx2-mem #mem7-inspector-host .mi-note{font:400 14px/1.55 'Exo 2',sans-serif!important;color:var(--sx2-mut,#98a1bf)!important}
+html.sx2.sx2-mem #sx-memory-consolidation .mc-stats span,html.sx2.sx2-mem #mem7-inspector-host .mi-kpi{background:var(--sx2-card2,#141a2c)!important;border:1px solid var(--sx2-line,#262d45)!important;border-radius:16px!important;padding:12px 13px!important;text-align:left!important;font:500 13px/1.3 'Exo 2',sans-serif!important;color:var(--sx2-mut,#98a1bf)!important;letter-spacing:0!important}
+html.sx2.sx2-mem #sx-memory-consolidation .mc-stats b,html.sx2.sx2-mem #mem7-inspector-host .mi-kpi b{font:800 22px/1.15 'Exo 2',sans-serif!important;color:var(--sx2-txt,#e9ecf8)!important;margin-bottom:3px}
+html.sx2.sx2-mem #sx-memory-consolidation .mc-item,html.sx2.sx2-mem #mem7-inspector-host .mi-issue{background:var(--sx2-card2,#141a2c)!important;border:1px solid var(--sx2-line,#262d45);border-left-width:4px!important;border-radius:14px!important;padding:12px 14px!important;font:400 14.5px/1.55 'Exo 2',sans-serif!important}
+html.sx2.sx2-mem #sx-memory-consolidation .mc-item{border-left-color:#a78bfa!important}
+html.sx2.sx2-mem #sx-memory-consolidation .mc-item b,html.sx2.sx2-mem #mem7-inspector-host .mi-issue b{font:700 13px/1.4 'Exo 2',sans-serif!important;color:#c9b8ff}
+html.sx2.sx2-mem #sx-memory-consolidation .mc-item p{color:var(--sx2-txt,#e9ecf8)!important;font-size:15px!important}
+html.sx2.sx2-mem #sx-memory-consolidation small,html.sx2.sx2-mem #sx-memory-consolidation .mc-foot,html.sx2.sx2-mem #mem7-inspector-host .mi-code{font:400 12.5px/1.45 'Exo 2',sans-serif!important;color:var(--sx2-mut,#98a1bf)!important}
+html.sx2.sx2-mem #sx-memory-consolidation .mc-action{font:500 13px/1.5 'Exo 2',sans-serif!important;color:#c4b5fd!important}
+html.sx2.sx2-mem #sx-memory-consolidation .mc-stale{border-left:3px solid #ffb300;background:#2a2312;border-radius:0 12px 12px 0;padding:10px 12px!important;color:#e3cf9e!important}
+html.sx2.sx2-mem #mem7-inspector-host .mi-layer b{font:600 14px 'Exo 2',sans-serif!important;color:var(--sx2-txt,#e9ecf8)!important}
+html.sx2.sx2-mem #mem7-inspector-host .mi-bar{height:6px!important;border-radius:999px!important;background:#1b2238!important}

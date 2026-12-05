@@ -1,0 +1,962 @@
+[
+ {
+  "order": 1,
+  "file": "styles/001-exo-v1-variables-reset.css",
+  "tag": "style",
+  "id": null,
+  "srcLine": 190,
+  "bytes": 119342,
+  "lines": 704,
+  "note": "EXO v1 — VARIABLES & RESET"
+ },
+ {
+  "order": 2,
+  "file": "styles/002-canon-style.css",
+  "tag": "style",
+  "id": "canon-style",
+  "srcLine": 894,
+  "bytes": 13278,
+  "lines": 78,
+  "note": "CANON mobile shell. Existing panel IDs and data keys are retained."
+ },
+ {
+  "order": 3,
+  "file": "styles/003-contour-23-style.css",
+  "tag": "style",
+  "id": "contour-23-style",
+  "srcLine": 972,
+  "bytes": 2325,
+  "lines": 26,
+  "note": "SYNTHES ONE 2.3 — Contour overlay. Additive only: baseline 2.2 selectors are not replaced."
+ },
+ {
+  "order": 4,
+  "file": "styles/004-sx-ui-24.css",
+  "tag": "style",
+  "id": "sx-ui-24",
+  "srcLine": 1008,
+  "bytes": 4020,
+  "lines": 60,
+  "note": "SYNTHES 2.4 · UI PATCH (header emblem · chat · themes)"
+ },
+ {
+  "order": 5,
+  "file": "modules/005-synthes-2-4-tema-interfeisa.js",
+  "tag": "script",
+  "id": null,
+  "srcLine": 1068,
+  "bytes": 2495,
+  "lines": 51,
+  "note": "SYNTHES 2.4 · тема интерфейса (4 цветовые схемы)"
+ },
+ {
+  "order": 6,
+  "file": "modules/006-strahovka-splesh-uhodit-dazhe-esli.js",
+  "tag": "script",
+  "id": null,
+  "srcLine": 1139,
+  "bytes": 452,
+  "lines": 3,
+  "note": "страховка: сплэш уходит даже если основной скрипт не стартовал."
+ },
+ {
+  "order": 7,
+  "file": "modules/007-sx-qr-kompaktnyi-qr-koder.js",
+  "tag": "script",
+  "id": null,
+  "srcLine": 1492,
+  "bytes": 10297,
+  "lines": 276,
+  "note": "SX_QR — компактный QR-кодер (Model 2, byte mode, ECC M, версии 1..10)."
+ },
+ {
+  "order": 8,
+  "file": "modules/008-synthes-one-iadro.js",
+  "tag": "script",
+  "id": null,
+  "srcLine": 1769,
+  "bytes": 162805,
+  "lines": 2489,
+  "note": "SYNTHES ONE — ЯДРО"
+ },
+ {
+  "order": 9,
+  "file": "modules/009-katalogi-modelei-svereny-s-dokumentatsie.js",
+  "tag": "script",
+  "id": null,
+  "srcLine": 4259,
+  "bytes": 62965,
+  "lines": 636,
+  "note": "Каталоги моделей сверены с документацией провайдеров 15.08.2026."
+ },
+ {
+  "order": 10,
+  "file": "modules/010-sintez-voice-media-v230.js",
+  "tag": "script",
+  "id": "sintez-voice-media-v230",
+  "srcLine": 4896,
+  "bytes": 91861,
+  "lines": 1627,
+  "note": "SYNTHES ONE · VOICE LINK + MEDIA INGEST"
+ },
+ {
+  "order": 11,
+  "file": "modules/011-canon-runtime.js",
+  "tag": "script",
+  "id": "canon-runtime",
+  "srcLine": 6523,
+  "bytes": 50588,
+  "lines": 263,
+  "note": "SINTEZ CANON UI v1.1 — navigation and local workspace, no provider wrapper."
+ },
+ {
+  "order": 12,
+  "file": "modules/012-sintez-next-12.js",
+  "tag": "script",
+  "id": "sintez-next-12",
+  "srcLine": 6785,
+  "bytes": 96618,
+  "lines": 1210,
+  "note": "SYNTHES ONE · СЛОЙ 1.2.0 «LEDGER · JOURNAL · ROLES»"
+ },
+ {
+  "order": 13,
+  "file": "modules/013-sx-outcomes-v1.js",
+  "tag": "script",
+  "id": "sx-outcomes-v1",
+  "srcLine": 7995,
+  "bytes": 20992,
+  "lines": 376,
+  "note": "SX OUTCOMES v1 — контур исходов поверх SYNTHES ONE 2.0"
+ },
+ {
+  "order": 14,
+  "file": "modules/014-synthes-intro-200.js",
+  "tag": "script",
+  "id": "synthes-intro-200",
+  "srcLine": 8371,
+  "bytes": 22201,
+  "lines": 453,
+  "note": "SYNTHES INTRO · СЛОЙ 2.0.0 «BIRTH OF SYNTHES»"
+ },
+ {
+  "order": 15,
+  "file": "modules/015-synthes-mem7-200.js",
+  "tag": "script",
+  "id": "synthes-mem7-200",
+  "srcLine": 8824,
+  "bytes": 40197,
+  "lines": 746,
+  "note": "SYNTHES MEM7 · СЛОЙ 2.0.0 «SEVEN LAYER MEMORY»"
+ },
+ {
+  "order": 16,
+  "file": "modules/016-sx-mem-bridge.js",
+  "tag": "script",
+  "id": "sx-mem-bridge",
+  "srcLine": 9570,
+  "bytes": 16251,
+  "lines": 238,
+  "note": "SYNTHES CORE 1 · ФАЗА 1.1 «MEMORY → MEM7 BRIDGE» v1.1.0  (0.0.9-patch3)"
+ },
+ {
+  "order": 17,
+  "file": "modules/017-synthes-hub-200.js",
+  "tag": "script",
+  "id": "synthes-hub-200",
+  "srcLine": 9808,
+  "bytes": 71293,
+  "lines": 1199,
+  "note": "SYNTHES HUB · СЛОЙ 2.0.0 «INTEGRATION PLANE»"
+ },
+ {
+  "order": 18,
+  "file": "modules/018-synthes-sbsync-100.js",
+  "tag": "script",
+  "id": "synthes-sbsync-100",
+  "srcLine": 11007,
+  "bytes": 40126,
+  "lines": 664,
+  "note": "SYNTHES ONE · SUPABASE SYNC v1.0.0"
+ },
+ {
+  "order": 19,
+  "file": "modules/019-synthes-a11y-100.js",
+  "tag": "script",
+  "id": "synthes-a11y-100",
+  "srcLine": 11671,
+  "bytes": 8307,
+  "lines": 161,
+  "note": "SYNTHES ONE · СЛОЙ ДОСТУПНОСТИ 1.0.0"
+ },
+ {
+  "order": 20,
+  "file": "modules/020-synthes-gateway-100.js",
+  "tag": "script",
+  "id": "synthes-gateway-100",
+  "srcLine": 11832,
+  "bytes": 15387,
+  "lines": 272,
+  "note": "SYNTHES ONE · КЛИЕНТ ШЛЮЗА 1.0.0"
+ },
+ {
+  "order": 21,
+  "file": "modules/021-synthes-one-200.js",
+  "tag": "script",
+  "id": "synthes-one-200",
+  "srcLine": 12104,
+  "bytes": 75680,
+  "lines": 90,
+  "note": "SYNTHES ONE · СБОРКА 2.0.0 — точка сведения слоёв"
+ },
+ {
+  "order": 22,
+  "file": "modules/022-synthes-account-v1.js",
+  "tag": "script",
+  "id": "synthes-account-v1",
+  "srcLine": 12195,
+  "bytes": 49578,
+  "lines": 660,
+  "note": "SYNTHES · АКАУНТ 2.0.0 (Unvirtuall · Synthes Code 0.0.3) — Supabase Auth"
+ },
+ {
+  "order": 23,
+  "file": "modules/023-contour-23-runtime.js",
+  "tag": "script",
+  "id": "contour-23-runtime",
+  "srcLine": 12856,
+  "bytes": 4730,
+  "lines": 79,
+  "note": null
+ },
+ {
+  "order": 24,
+  "file": "modules/024-sx-canonical-registries.js",
+  "tag": "script",
+  "id": "sx-canonical-registries",
+  "srcLine": 12936,
+  "bytes": 15395,
+  "lines": 236,
+  "note": "SYNTHES ONE · СЛОЙ 2.4.0 «CANONICAL REGISTRIES» — PHASE B"
+ },
+ {
+  "order": 25,
+  "file": "modules/025-sx-skill-resolution.js",
+  "tag": "script",
+  "id": "sx-skill-resolution",
+  "srcLine": 13173,
+  "bytes": 12680,
+  "lines": 236,
+  "note": "SYNTHES ONE · СЛОЙ 2.4.1 «SKILL RESOLUTION» — PHASE D"
+ },
+ {
+  "order": 26,
+  "file": "modules/026-sx-task-contract.js",
+  "tag": "script",
+  "id": "sx-task-contract",
+  "srcLine": 13410,
+  "bytes": 14892,
+  "lines": 310,
+  "note": "SYNTHES ONE · СЛОЙ 2.4.2 «TASK CONTRACT» — PHASE C"
+ },
+ {
+  "order": 27,
+  "file": "modules/027-sx-route-and-bus.js",
+  "tag": "script",
+  "id": "sx-route-and-bus",
+  "srcLine": 13721,
+  "bytes": 42355,
+  "lines": 689,
+  "note": "SYNTHES ONE · СЛОЙ 2.4.3 «MODEL ROUTER + TOOLBUS» — PHASE E"
+ },
+ {
+  "order": 28,
+  "file": "modules/028-sx-runtime-events.js",
+  "tag": "script",
+  "id": "sx-runtime-events",
+  "srcLine": 14411,
+  "bytes": 15605,
+  "lines": 283,
+  "note": "SYNTHES ONE · СЛОЙ 2.4.4 «RUNTIME EVENTS · TOKEN CONTRACT» — PHASE F"
+ },
+ {
+  "order": 29,
+  "file": "modules/029-sxcontract-v1.js",
+  "tag": "script",
+  "id": "sxcontract-v1",
+  "srcLine": 14695,
+  "bytes": 7870,
+  "lines": 57,
+  "note": "SYNTHES ONE · CONTRACT ENGINE 3.0 · PHASE 1 RECONSTRUCTED"
+ },
+ {
+  "order": 30,
+  "file": "modules/030-sx-mcp-runtime-core-phase2a.js",
+  "tag": "script",
+  "id": "sx-mcp-runtime-core-phase2a",
+  "srcLine": 14754,
+  "bytes": 16252,
+  "lines": 274,
+  "note": "SYNTHES ONE · PHASE 2A · SXMCP RUNTIME CORE"
+ },
+ {
+  "order": 31,
+  "file": "modules/031-sx-dock-routes-i1.js",
+  "tag": "script",
+  "id": "sx-dock-routes-i1",
+  "srcLine": 15030,
+  "bytes": 21508,
+  "lines": 424,
+  "note": "SYNTHES ONE · СЛОЙ 2.5.0 «DOCK & ROUTES» — PHASE I-1"
+ },
+ {
+  "order": 32,
+  "file": "modules/032-sx-core-trace-i4.js",
+  "tag": "script",
+  "id": "sx-core-trace-i4",
+  "srcLine": 15455,
+  "bytes": 20002,
+  "lines": 417,
+  "note": "SYNTHES ONE · СЛОЙ 2.5.1 «CORE TRACE» — PHASE I-4"
+ },
+ {
+  "order": 33,
+  "file": "modules/033-sx-lab-contract-i5.js",
+  "tag": "script",
+  "id": "sx-lab-contract-i5",
+  "srcLine": 15873,
+  "bytes": 40380,
+  "lines": 777,
+  "note": "SYNTHES ONE · СЛОЙ 2.5.3 «LAB + CONTRACT» — PHASE I-5"
+ },
+ {
+  "order": 34,
+  "file": "modules/034-sx-sphere-self-i2.js",
+  "tag": "script",
+  "id": "sx-sphere-self-i2",
+  "srcLine": 16651,
+  "bytes": 22980,
+  "lines": 437,
+  "note": "SYNTHES ONE · СЛОЙ 2.5.4 «SPHERE / SYNTHES» — PHASE I-2"
+ },
+ {
+  "order": 35,
+  "file": "modules/035-sx-bar-camera-i3.js",
+  "tag": "script",
+  "id": "sx-bar-camera-i3",
+  "srcLine": 17089,
+  "bytes": 17685,
+  "lines": 349,
+  "note": "SYNTHES ONE · СЛОЙ 2.5.5 «COMMAND BAR + CAMERA» — PHASE I-3"
+ },
+ {
+  "order": 36,
+  "file": "modules/036-sxv-face-settings.js",
+  "tag": "script",
+  "id": "sxv-face-settings",
+  "srcLine": 17439,
+  "bytes": 3284,
+  "lines": 54,
+  "note": "МИМИКА АВАТАРА"
+ },
+ {
+  "order": 37,
+  "file": "modules/037-sx-boot-guard-25.js",
+  "tag": "script",
+  "id": "sx-boot-guard-25",
+  "srcLine": 17494,
+  "bytes": 3870,
+  "lines": 84,
+  "note": "SYNTHES ONE 2.5 · BOOT GUARD + PATCHES"
+ },
+ {
+  "order": 38,
+  "file": "modules/038-sx-wear.js",
+  "tag": "script",
+  "id": "sx-wear",
+  "srcLine": 17579,
+  "bytes": 9487,
+  "lines": 157,
+  "note": "SYNTHES ONE · СЛОЙ 1 «WEAR» — время как износ (v1.1.0)"
+ },
+ {
+  "order": 39,
+  "file": "modules/039-sx-wordmark-i7.js",
+  "tag": "script",
+  "id": "sx-wordmark-i7",
+  "srcLine": 17738,
+  "bytes": 36208,
+  "lines": 480,
+  "note": "SYNTHES ONE · СЛОЙ 2.5.8 «WORDMARK» — надпись в интро · сборка 2.5.3"
+ },
+ {
+  "order": 40,
+  "file": "modules/040-sx-dialog-surface-i6.js",
+  "tag": "script",
+  "id": "sx-dialog-surface-i6",
+  "srcLine": 18219,
+  "bytes": 69452,
+  "lines": 1177,
+  "note": "SYNTHES ONE · СЛОЙ 2.5.7 «DIALOG SURFACE» — PHASE I-6 · сборка 2.5.3"
+ },
+ {
+  "order": 41,
+  "file": "modules/041-sx-orb-i8.js",
+  "tag": "script",
+  "id": "sx-orb-i8",
+  "srcLine": 19397,
+  "bytes": 52535,
+  "lines": 846,
+  "note": "SYNTHES ONE · СЛОЙ 2.5.9 «ORB» — живая сфера SYNTHES · сборка 2.5.4"
+ },
+ {
+  "order": 42,
+  "file": "styles/042-sx-cosmic-style.css",
+  "tag": "style",
+  "id": "sx-cosmic-style",
+  "srcLine": 20245,
+  "bytes": 1633,
+  "lines": 15,
+  "note": null
+ },
+ {
+  "order": 43,
+  "file": "modules/043-sx-cosmic-reactive.js",
+  "tag": "script",
+  "id": "sx-cosmic-reactive",
+  "srcLine": 20260,
+  "bytes": 87798,
+  "lines": 22,
+  "note": null
+ },
+ {
+  "order": 44,
+  "file": "styles/044-sx-cosmic-activity-style.css",
+  "tag": "style",
+  "id": "sx-cosmic-activity-style",
+  "srcLine": 20284,
+  "bytes": 471,
+  "lines": 5,
+  "note": null
+ },
+ {
+  "order": 45,
+  "file": "modules/045-sx-cosmic-activity.js",
+  "tag": "script",
+  "id": "sx-cosmic-activity",
+  "srcLine": 20289,
+  "bytes": 1992,
+  "lines": 33,
+  "note": null
+ },
+ {
+  "order": 46,
+  "file": "styles/046-sx-energy-voice-css.css",
+  "tag": "style",
+  "id": "sx-energy-voice-css",
+  "srcLine": 20324,
+  "bytes": 1467,
+  "lines": 11,
+  "note": null
+ },
+ {
+  "order": 47,
+  "file": "modules/047-sx-energy-voice-js.js",
+  "tag": "script",
+  "id": "sx-energy-voice-js",
+  "srcLine": 20335,
+  "bytes": 2644,
+  "lines": 18,
+  "note": null
+ },
+ {
+  "order": 48,
+  "file": "styles/048-sx26-admin-style.css",
+  "tag": "style",
+  "id": "sx26-admin-style",
+  "srcLine": 20353,
+  "bytes": 1462,
+  "lines": 20,
+  "note": "SYNTHES ONE 2.6.0 — SYSTEM / ADMINISTRATOR migration shell"
+ },
+ {
+  "order": 49,
+  "file": "modules/049-synthes-system-admin-v260.js",
+  "tag": "script",
+  "id": "synthes-system-admin-v260",
+  "srcLine": 20373,
+  "bytes": 5993,
+  "lines": 70,
+  "note": "SYNTHES ONE 2.6.0 · SYSTEM / ADMINISTRATOR v1 — MIGRATION SHADOW"
+ },
+ {
+  "order": 50,
+  "file": "styles/050-sx261-keykeeper-style.css",
+  "tag": "style",
+  "id": "sx261-keykeeper-style",
+  "srcLine": 20445,
+  "bytes": 1507,
+  "lines": 16,
+  "note": null
+ },
+ {
+  "order": 51,
+  "file": "modules/051-synthes-keykeeper-v261.js",
+  "tag": "script",
+  "id": "synthes-keykeeper-v261",
+  "srcLine": 20461,
+  "bytes": 6651,
+  "lines": 47,
+  "note": "SYNTHES ONE 2.6.1 — transitional KEYKEEPER UI."
+ },
+ {
+  "order": 52,
+  "file": "modules/052-sx-a3-bridge.js",
+  "tag": "script",
+  "id": "sx-a3-bridge",
+  "srcLine": 20509,
+  "bytes": 12199,
+  "lines": 216,
+  "note": "SYNTHES ONE · СЛОЙ 2.6.0 «A3 BRIDGE»"
+ },
+ {
+  "order": 53,
+  "file": "modules/053-sx-core-law.js",
+  "tag": "script",
+  "id": "sx-core-law",
+  "srcLine": 20726,
+  "bytes": 19987,
+  "lines": 212,
+  "note": "SYNTHES ONE · СЛОЙ 2.6.4 «CORE LAW» — ядро MegaLab: опыт → осмысление → вывод"
+ },
+ {
+  "order": 54,
+  "file": "styles/054-sxl-skin.css",
+  "tag": "style",
+  "id": "sxl-skin",
+  "srcLine": 20940,
+  "bytes": 8836,
+  "lines": 93,
+  "note": "шрифты ветки 3.9.2"
+ },
+ {
+  "order": 55,
+  "file": "modules/055-sxl-fx.js",
+  "tag": "script",
+  "id": "sxl-fx",
+  "srcLine": 21034,
+  "bytes": 15806,
+  "lines": 178,
+  "note": "SXFX · цветовые эффекты (как фильтры в фоторедакторе)"
+ },
+ {
+  "order": 56,
+  "file": "modules/056-sx-avatar-life.js",
+  "tag": "script",
+  "id": "sx-avatar-life",
+  "srcLine": 21213,
+  "bytes": 41643,
+  "lines": 588,
+  "note": "SYNTHES · АВАТАР 1.0 «ЖИВОЙ» — свободное движение · паспорт (NFT-ready) · реестр памяти"
+ },
+ {
+  "order": 57,
+  "file": "modules/057-sx-amplua-engine.js",
+  "tag": "script",
+  "id": "sx-amplua-engine",
+  "srcLine": 21802,
+  "bytes": 58173,
+  "lines": 649,
+  "note": "Unvirtuall · SYNTHES CORE · РУШІЙ АМПЛУА v1.0.0 — замість Тріади"
+ },
+ {
+  "order": 58,
+  "file": "modules/058-sx-k3-command.js",
+  "tag": "script",
+  "id": "sx-k3-command",
+  "srcLine": 22451,
+  "bytes": 4688,
+  "lines": 49,
+  "note": "SXK3 · /к3 — СКРЫТАЯ КОМАНДА ПРИНУДИТЕЛЬНОЙ ТРИАДЫ (patch4)"
+ },
+ {
+  "order": 59,
+  "file": "modules/059-sxl-vlab-engine.js",
+  "tag": "script",
+  "id": "sxl-vlab-engine",
+  "srcLine": 22500,
+  "bytes": 49986,
+  "lines": 401,
+  "note": "SXVL · VIRTUAL LAB ENGINE — слой решений и памяти БЕЗ LLM"
+ },
+ {
+  "order": 60,
+  "file": "modules/060-sxl-orch.js",
+  "tag": "script",
+  "id": "sxl-orch",
+  "srcLine": 22901,
+  "bytes": 5736,
+  "lines": 70,
+  "note": "SXORCH · согласие с вариантом → смена специальности → следующий шаг"
+ },
+ {
+  "order": 61,
+  "file": "styles/061-sxmcpx-css.css",
+  "tag": "style",
+  "id": "sxmcpx-css",
+  "srcLine": 22972,
+  "bytes": 3818,
+  "lines": 31,
+  "note": null
+ },
+ {
+  "order": 62,
+  "file": "modules/062-sxmcpx.js",
+  "tag": "script",
+  "id": "sxmcpx",
+  "srcLine": 23003,
+  "bytes": 38212,
+  "lines": 302,
+  "note": null
+ },
+ {
+  "order": 63,
+  "file": "modules/063-sxl-evo.js",
+  "tag": "script",
+  "id": "sxl-evo",
+  "srcLine": 23305,
+  "bytes": 22082,
+  "lines": 194,
+  "note": "SXEVO · самосовершенствование Virtual Lab (без LLM)"
+ },
+ {
+  "order": 64,
+  "file": "modules/064-sxl-echolab.js",
+  "tag": "script",
+  "id": "sxl-echolab",
+  "srcLine": 23499,
+  "bytes": 39343,
+  "lines": 417,
+  "note": "SYNTHES · ECHOLAB · СЛОЙ 1.0.0 — эхолокация: симулятор 3D, реальный эхолот, спектрограмма"
+ },
+ {
+  "order": 65,
+  "file": "styles/065-styles.css",
+  "tag": "style",
+  "id": null,
+  "srcLine": 23916,
+  "bytes": 2796,
+  "lines": 28,
+  "note": null
+ },
+ {
+  "order": 66,
+  "file": "modules/066-synthes-governance-core-v1.js",
+  "tag": "script",
+  "id": null,
+  "srcLine": 23944,
+  "bytes": 35427,
+  "lines": 260,
+  "note": "SYNTHES GOVERNANCE CORE v1"
+ },
+ {
+  "order": 67,
+  "file": "styles/067-sx2-css.css",
+  "tag": "style",
+  "id": "sx2-css",
+  "srcLine": 24207,
+  "bytes": 17790,
+  "lines": 173,
+  "note": null
+ },
+ {
+  "order": 68,
+  "file": "modules/068-sx2-js.js",
+  "tag": "script",
+  "id": "sx2-js",
+  "srcLine": 24381,
+  "bytes": 19652,
+  "lines": 211,
+  "note": null
+ },
+ {
+  "order": 69,
+  "file": "styles/069-sx2-set.css",
+  "tag": "style",
+  "id": "sx2-set",
+  "srcLine": 24594,
+  "bytes": 10029,
+  "lines": 73,
+  "note": null
+ },
+ {
+  "order": 70,
+  "file": "styles/070-sx2-mem.css",
+  "tag": "style",
+  "id": "sx2-mem",
+  "srcLine": 24671,
+  "bytes": 12754,
+  "lines": 99,
+  "note": "общее для обеих страниц"
+ },
+ {
+  "order": 71,
+  "file": "modules/071-sx2-case.js",
+  "tag": "script",
+  "id": "sx2-case",
+  "srcLine": 24770,
+  "bytes": 3127,
+  "lines": 44,
+  "note": "Надписи из ядра набраны ЗАГЛАВНЫМИ («НАЗВА ПРОЄКТУ», «ЗБЕРЕГТИ ЗАПИС»). На страницах Памʼяти и Журнала"
+ },
+ {
+  "order": 72,
+  "file": "modules/072-sx-amplua-instr-23.js",
+  "tag": "script",
+  "id": "sx-amplua-instr-23",
+  "srcLine": 24815,
+  "bytes": 9185,
+  "lines": 139,
+  "note": "SYNTHES CORE 2.3 · АМПЛУА ≠ ИНСТРУКЦИИ"
+ },
+ {
+  "order": 73,
+  "file": "modules/073-sx-choose-24.js",
+  "tag": "script",
+  "id": "sx-choose-24",
+  "srcLine": 24954,
+  "bytes": 18984,
+  "lines": 233,
+  "note": "SYNTHES CORE 2.4 · SXCHOOSE — Синтез сам выбирает вариант A/B/C/D"
+ },
+ {
+  "order": 74,
+  "file": "modules/074-sx-core-compute-24.js",
+  "tag": "script",
+  "id": "sx-core-compute-24",
+  "srcLine": 25187,
+  "bytes": 3039,
+  "lines": 41,
+  "note": "SYNTHES CORE 2.4 · вкладка «Моделі й підключення»"
+ },
+ {
+  "order": 75,
+  "file": "modules/075-sx-core-subject.js",
+  "tag": "script",
+  "id": "sx-core-subject",
+  "srcLine": 25228,
+  "bytes": 24231,
+  "lines": 269,
+  "note": "SYNTHES CORE 1 · CORE · СУБʼЄКТ  v1.0.0  (рішення B)"
+ },
+ {
+  "order": 76,
+  "file": "modules/076-sx-dreamlayer-2.js",
+  "tag": "script",
+  "id": "sx-dreamlayer-2",
+  "srcLine": 25498,
+  "bytes": 25087,
+  "lines": 287,
+  "note": "SYNTHES CORE 1 · DREAMLAYER 2  v1.0.0"
+ },
+ {
+  "order": 77,
+  "file": "modules/077-sx-embeddings.js",
+  "tag": "script",
+  "id": "sx-embeddings",
+  "srcLine": 25786,
+  "bytes": 33464,
+  "lines": 423,
+  "note": "SYNTHES CORE 1 · SXEMB — ВЕКТОРНА ПАМʼЯТЬ  v1.0.0"
+ },
+ {
+  "order": 78,
+  "file": "modules/078-sx-sb-workflow-1.js",
+  "tag": "script",
+  "id": "sx-sb-workflow-1",
+  "srcLine": 26211,
+  "bytes": 19233,
+  "lines": 328,
+  "note": "SYNTHES CORE · SXSB — SUPABASE WORKFLOW  v1.0.0 (SB1)"
+ },
+ {
+  "order": 79,
+  "file": "modules/079-synthes-core-1-sxcoreprompt-v1.js",
+  "tag": "script",
+  "id": null,
+  "srcLine": 26540,
+  "bytes": 17033,
+  "lines": 168,
+  "note": "SYNTHES CORE 1 · SXCOREPROMPT v1.0.0 «SPECIALIZATIONS + KEYKEEPER + PREVIEW»"
+ },
+ {
+  "order": 80,
+  "file": "modules/080-synthes-core-sxplug-v1-0.js",
+  "tag": "script",
+  "id": null,
+  "srcLine": 26709,
+  "bytes": 22088,
+  "lines": 236,
+  "note": "SYNTHES CORE · SXPLUG v1.0.0 «ВСТРОЕННЫЕ ПЛАГИНЫ»"
+ },
+ {
+  "order": 81,
+  "file": "modules/081-synthes-memory-inspector-100.js",
+  "tag": "script",
+  "id": "synthes-memory-inspector-100",
+  "srcLine": 26946,
+  "bytes": 11876,
+  "lines": 146,
+  "note": "SYNTHES MEMORY MANAGER · INSPECTOR 1.0.0"
+ },
+ {
+  "order": 82,
+  "file": "styles/082-synthes-memory-consolidation-css.css",
+  "tag": "style",
+  "id": "synthes-memory-consolidation-css",
+  "srcLine": 27094,
+  "bytes": 4863,
+  "lines": 30,
+  "note": null
+ },
+ {
+  "order": 83,
+  "file": "modules/083-synthes-memory-consolidation-100.js",
+  "tag": "script",
+  "id": "synthes-memory-consolidation-100",
+  "srcLine": 27126,
+  "bytes": 7173,
+  "lines": 60,
+  "note": "MEMORY CONSOLIDATION ENGINE 1.0 — PREVIEW ONLY"
+ },
+ {
+  "order": 84,
+  "file": "styles/084-sx-style-layer-css.css",
+  "tag": "style",
+  "id": "sx-style-layer-css",
+  "srcLine": 27187,
+  "bytes": 4469,
+  "lines": 38,
+  "note": "SXSTYLE · схемы, план, горизонтальные таблицы в Диалоге"
+ },
+ {
+  "order": 85,
+  "file": "modules/085-sx-style-layer.js",
+  "tag": "script",
+  "id": "sx-style-layer",
+  "srcLine": 27225,
+  "bytes": 40185,
+  "lines": 502,
+  "note": "SYNTHES CORE · SXSTYLE — СЛОЙ «СТИЛЬ ОТВЕТА»  v1.0.0"
+ },
+ {
+  "order": 86,
+  "file": "modules/086-sx-core-modules.js",
+  "tag": "script",
+  "id": "sx-core-modules",
+  "srcLine": 27728,
+  "bytes": 84459,
+  "lines": 816,
+  "note": "Unvirtuall · SYNTHES CORE · ЯДРО CORE  v1.0.0"
+ },
+ {
+  "order": 87,
+  "file": "modules/087-sx-core-prism.js",
+  "tag": "script",
+  "id": "sx-core-prism",
+  "srcLine": 28544,
+  "bytes": 28706,
+  "lines": 314,
+  "note": "Unvirtuall · SYNTHES CORE · PRISM v1.0.0  «ДЕЛЕГИРОВАНИЕ СИСТЕМНОГО ПРОМПТА»"
+ },
+ {
+  "order": 88,
+  "file": "modules/088-sx-core-physis.js",
+  "tag": "script",
+  "id": "sx-core-physis",
+  "srcLine": 28858,
+  "bytes": 32433,
+  "lines": 384,
+  "note": "Unvirtuall · SYNTHES CORE · PHYSIS v0.1.0  «ФИЗИКОПОДОБНАЯ МОДЕЛЬ СОСТОЯНИЯ»"
+ },
+ {
+  "order": 89,
+  "file": "styles/089-sx-core-css.css",
+  "tag": "style",
+  "id": "sx-core-css",
+  "srcLine": 29243,
+  "bytes": 7434,
+  "lines": 64,
+  "note": "CORE · картка ядра (CORE · Субʼєкт) і рушій відповіді (Амплуа)"
+ },
+ {
+  "order": 90,
+  "file": "styles/090-sx-debug-002.css",
+  "tag": "style",
+  "id": "sx-debug-002",
+  "srcLine": 29308,
+  "bytes": 945,
+  "lines": 12,
+  "note": "SYNTHES CORE 0.0.2 · DEBUG FIXES (CSS)"
+ },
+ {
+  "order": 91,
+  "file": "styles/091-sx-006-css.css",
+  "tag": "style",
+  "id": "sx-006-css",
+  "srcLine": 29320,
+  "bytes": 552,
+  "lines": 10,
+  "note": "0.0.6 · скіни і графічний ключ"
+ },
+ {
+  "order": 92,
+  "file": "modules/092-synthes-sxgate-1-0-0.js",
+  "tag": "script",
+  "id": null,
+  "srcLine": 29330,
+  "bytes": 26658,
+  "lines": 377,
+  "note": "SYNTHES · SXGATE 1.0.0 — графічний ключ оператора (0.0.6)"
+ },
+ {
+  "order": 93,
+  "file": "modules/093-sx-seka-arena.js",
+  "tag": "script",
+  "id": "sx-seka-arena",
+  "srcLine": 29707,
+  "bytes": 113522,
+  "lines": 1303,
+  "note": "UNVIRTUAL · SYNTHES CORE — SEKA ARENA 1.0.0 (LAB → SEKA)"
+ },
+ {
+  "order": 94,
+  "file": "modules/094-sx-sound-sai.js",
+  "tag": "script",
+  "id": "sx-sound-sai",
+  "srcLine": 31010,
+  "bytes": 101345,
+  "lines": 1347,
+  "note": "SYNTHES COR · ЗВУК 1.2 «SAI» — адаптивное звуковое сопровождение субъекта"
+ },
+ {
+  "order": 95,
+  "file": "modules/095-sx-senses.js",
+  "tag": "script",
+  "id": "sx-senses",
+  "srcLine": 32357,
+  "bytes": 45630,
+  "lines": 488,
+  "note": "SYNTHES COR · ЧУТТЯ 1.1 — сенсоры телефона → звук и взгляд аватара (patch9 + patch10)"
+ },
+ {
+  "order": 96,
+  "file": "modules/096-sx-keep-sec.js",
+  "tag": "script",
+  "id": "sx-keep-sec",
+  "srcLine": 32845,
+  "bytes": 50338,
+  "lines": 602,
+  "note": "Syntes COR · SXKEEP + SXSEC  v1.0.0  (0.0.9)"
+ }
+]

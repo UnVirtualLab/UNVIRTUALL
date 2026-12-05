@@ -1,0 +1,59 @@
+
+/* ═══ SYNTHES 2.4 · UI PATCH (header emblem · chat · themes) ═══ */
+
+/* --- шапка: только эмблема по центру --- */
+.hdr-in{position:relative;display:flex;align-items:center;justify-content:center}
+.hdr-emblem{width:44px;height:44px;border-radius:12px;display:block;
+  filter:drop-shadow(0 0 12px rgba(120,80,255,.45));cursor:pointer;transition:transform var(--tr),filter var(--tr)}
+.hdr-emblem:hover{transform:scale(1.06);filter:drop-shadow(0 0 16px rgba(120,80,255,.7))}
+.hdr-right{position:absolute;right:16px;top:50%;transform:translateY(-50%);gap:10px}
+@media(max-width:650px){.hdr-emblem{width:38px;height:38px}.hdr-right{right:10px}}
+
+/* --- диалог: один большой удобный чат --- */
+#tab-chat{padding:16px !important}
+#tab-chat .chat-wrap{height:calc(100vh - var(--head) - var(--dock) - 150px);min-height:440px}
+#tab-chat #chat-msgs{gap:14px;padding-right:8px}
+#tab-chat .msg{font-size:15.5px;line-height:1.72;padding:12px 15px}
+#tab-chat .msg.a{max-width:97%}
+#tab-chat .msg.u{max-width:90%}
+#tab-chat .msg-body{font-size:15.5px;line-height:1.72}
+#tab-chat .msg-who{font-size:11px}
+#tab-chat #chat-inp{font-size:16.5px !important;line-height:1.6 !important;min-height:56px}
+@media(max-width:650px){
+  #tab-chat{padding:12px !important}
+  #tab-chat .chat-wrap{height:calc(100dvh - var(--head) - var(--dock) - 132px);min-height:340px}
+  #tab-chat .msg,#tab-chat .msg-body{font-size:15px;line-height:1.7}
+}
+
+/* --- переключатель темы --- */
+.sx-theme-row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 4px}
+.sx-theme-btn{width:44px;height:44px;border-radius:12px;cursor:pointer;border:2px solid #2b2441;
+  display:flex;align-items:center;justify-content:center;padding:0}
+.sx-theme-btn[aria-pressed=true]{border-color:var(--c);box-shadow:0 0 0 3px rgba(0,245,255,.15)}
+.sx-theme-btn i{display:block;width:22px;height:22px;border-radius:50%}
+
+/* ═══ ТЕМЫ ═══ */
+html[data-theme=amber]{--c:#ffb36b;--p:#ff8a5c;--bg:#0f0c08;--bg1:#171109;--bg2:rgba(255,179,107,.04);
+  --bdr:rgba(255,179,107,.16);--txt:#f3e6d5;--mut:#a89684}
+html[data-theme=mint]{--c:#5fe3b4;--p:#7fb0ff;--bg:#070f0d;--bg1:#0c1715;--bg2:rgba(95,227,180,.04);
+  --bdr:rgba(95,227,180,.16);--txt:#dcf3ec;--mut:#8aa79f}
+html[data-theme=paper]{--c:#0b7f9b;--p:#6d28d9;--bg:#eceaf2;--bg1:#ffffff;--bg2:rgba(11,127,155,.05);
+  --bdr:rgba(20,16,40,.14);--txt:#1b1830;--mut:#5c5878}
+html[data-theme=paper] body{background:var(--bg);color:var(--txt)}
+html[data-theme=paper] header{background:rgba(255,255,255,.92)}
+html[data-theme=paper] .panel{background:#fff;border-color:rgba(20,16,40,.12);color:var(--txt)}
+html[data-theme=paper] .canon-dock{background:rgba(255,255,255,.96);border-top:1px solid rgba(20,16,40,.1)}
+html[data-theme=paper] .canon-dock button{color:#5c5878}
+html[data-theme=paper] .canon-dock button[aria-current=page]{color:var(--c);background:rgba(11,127,155,.08);border-color:rgba(11,127,155,.25)}
+html[data-theme=paper] .inp,html[data-theme=paper] textarea.inp,html[data-theme=paper] select.inp{
+  background:#fff !important;color:#1b1830 !important;border-color:rgba(20,16,40,.18)}
+html[data-theme=paper] option{background:#fff;color:#1b1830}
+html[data-theme=paper] .canon-card,html[data-theme=paper] .task-item,html[data-theme=paper] .history-item,
+html[data-theme=paper] .mini-stats>div{background:#f7f6fb;border-color:rgba(20,16,40,.12);color:var(--txt)}
+html[data-theme=paper] .subnav{background:var(--bg)}
+html[data-theme=paper] .subnav button{background:#fff;color:#4a4766;border-color:rgba(20,16,40,.14)}
+html[data-theme=paper] .subnav button[aria-selected=true]{background:#e6f2f6;color:#0b5f74;border-color:#0b7f9b}
+html[data-theme=paper] .hint,html[data-theme=paper] .canon-card p,html[data-theme=paper] .muted{color:#5c5878}
+html[data-theme=paper] .sec-ttl{color:#3a3658}
+html[data-theme=paper] #tab-chat #chat-inp{color:#1b1830 !important}
+html[data-theme=paper] .bg-grid,html[data-theme=paper] .particles{opacity:.25}

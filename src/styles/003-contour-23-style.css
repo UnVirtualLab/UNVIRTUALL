@@ -1,0 +1,25 @@
+
+/* SYNTHES ONE 2.3 — Contour overlay. Additive only: baseline 2.2 selectors are not replaced. */
+.contour23{margin:14px auto 0;max-width:620px;text-align:left;border:1px solid rgba(0,245,255,.14);
+  border-radius:14px;background:rgba(5,4,15,.72);padding:12px;position:relative;overflow:hidden}
+.contour23-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+.contour23-title{font:700 10px var(--orb);letter-spacing:1.8px;color:#c7d9ff}
+.contour23-state{font:9px var(--mono);color:var(--mut);overflow-wrap:anywhere;text-align:right}
+.contour23-flow{position:relative;height:54px;border:1px solid rgba(255,255,255,.06);border-radius:10px;background:#05040e;overflow:hidden}
+.contour23-node{position:absolute;top:50%;transform:translateY(-50%);z-index:2;padding:4px 7px;border-radius:6px;
+  background:#0d0b1e;border:1px solid rgba(0,245,255,.22);font:8px var(--mono);letter-spacing:1px;color:#bfeff4}
+.contour23-node.a{left:8px}.contour23-node.b{right:8px}
+.contour23-ray{--ray:#ffb300;display:none;position:absolute;left:58px;right:58px;top:50%;height:2px;transform:translateY(-50%);
+  background:linear-gradient(90deg,transparent,var(--ray) 20%,var(--ray) 80%,transparent);
+  box-shadow:0 0 10px color-mix(in srgb,var(--ray) 65%,transparent);animation:c23flow .85s linear infinite}
+.contour23-ray::after{content:'›';position:absolute;right:4px;top:-13px;color:var(--ray);font:22px var(--mono)}
+.contour23-ray.rev::after{content:'‹';left:4px;right:auto}
+.contour23-label{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;
+  max-width:72%;padding:3px 7px;border-radius:5px;background:rgba(6,5,16,.94);border:1px solid var(--ray);
+  color:var(--ray);font:8px var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.contour23-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.contour23-actions button{min-height:34px;padding:6px 9px;border-radius:8px;font:8px var(--mono);letter-spacing:.7px}
+.contour23.offer{border-color:rgba(255,179,0,.35)}.contour23.grant{border-color:rgba(0,255,136,.35)}
+.contour23.deny,.contour23.reject{border-color:rgba(255,68,68,.4)}
+@keyframes c23flow{50%{filter:brightness(1.45)}}
+@media(max-width:650px){.contour23{padding:10px}.contour23-actions button{flex:1 1 calc(33.33% - 6px)}}

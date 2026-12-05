@@ -1,0 +1,9 @@
+
+/* ═══ 0.0.6 · скіни і графічний ключ ═══ */
+.sxfx-skins{padding-top:8px}
+.sxfx-skin{position:relative;display:block}
+.sxfx-skin>button:first-child{width:100%}
+.sxfx-skin>.x{position:absolute;top:-5px;right:-5px;width:20px;height:20px;line-height:18px;padding:0;border-radius:50%;
+  border:1px solid var(--bdr);background:var(--bg2);color:var(--t,#dde6ff);font-size:13px;cursor:pointer}
+.sxfx-skin>.x:hover{border-color:var(--r);color:var(--r)}
+#sxgate-card{border:1px solid var(--bdr);border-radius:10px;padding:12px}

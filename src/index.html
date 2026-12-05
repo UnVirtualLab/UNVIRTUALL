@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<!-- UNVIRTUALL · SINTES CORE 0.1.0 (05.12.2026) — на основе 0.0.9-patch4. Розробник: Андрій Іванович Яківець.
+     B1 SXBLK: файл больше TEXT_CAP остаётся в памяти вкладки (до 3 файлов, без записи на диск/в облако).
+        Тело блока — тегом [BLOCK #id] · [BLOCK L123] · [BLOCK L100-300] · [OUTLINE]; до 3 тегов, бюджет 24 000 символов.
+        Тег в ответе модели → приложение отправляет его само («↻ авто: …» в чате), не больше 2 раундов подряд; SXBLK.auto(false) — выкл.
+        Каждый следующий запрос несёт строку «ФАЙЛЫ СЕССИИ» — оглавление было только в первом запросе (история хранит displayText).
+     B2 Начало большого HTML: <title> + заголовок текущего патча вместо 1800 символов журнала старых патчей.
+     B3 md/json/log/офис больше TEXT_CAP: обрезка по границе строки + «продолжение: [BLOCK L…-…]» (раньше офис — голый slice).
+     B4 В отдаваемых модели кусках файла ключи (sk-, AIza, eyJ…, gsk_, ghp_, sb_secret_) заменяются на ‹ключ скрыт›.
+     Ограничения: после перезагрузки вкладки реестр пуст — файл приложить заново; оглавление по тегам, тела не анализируются.
+     Откат: файл 0.0.9-patch4. -->
+<!-- UNVIRTUALL · SYNTES COR 0.0.9-patch4 (04.12.2026) — по журналу сессии SYNTHES AVA. Розробник: Андрій Іванович Яківець.
+     Q1 Большой HTML/код-файл в чате: вместо «первых 14 000 символов» (у монолита — журнал изменений) → начало 1800 + оглавление
+        (script/style с номерами строк, размерами и первой строкой комментария; для кода — функции и классы). Бюджет TEXT_CAP прежний.
+        Тела блоков не читаются; описания из комментариев помечены как CLAIM. Не-код (md/json/csv/log) режется как раньше.
+     Q2 SXCHOOSE.protocol: ROUTES необязательны (меню A/B/C/D — только при реальном выборе); строка ВЫБОР остаётся, когда меню есть.
+        Снят конфликт с базовым промптом «Do not force fixed A/B/C/D options».
+     Откат: файл 0.0.9-patch3. -->
+<!-- UNVIRTUALL · SYNTES COR 0.0.9-patch3 (04.12.2026) — починка долгосрочной памяти. Розробник: Андрій Іванович Яківець.
+     P1 След диалога «Обсуждали: …» больше не факт: Memory.addTrace → кольцо trace(20) + MEM7 working (src echo).
+        Раньше после каждого ответа писалось в MEM7 semantic и за ~400 обменов вытесняло факты человека.
+     P2 MEM7.weight учитывает источник (человек 2 · служебные/импорт/сон 1 · чат/план 0.5 · эхо 0).
+     P3 promptBlock: факт идёт в промпт только если косинус TF-IDF к запросу ≥ 0.20. Добивки «свежим» нет.
+        Эпизоды dream / legacy-memory по-прежнему последние 3. Источник ui (факты из вкладки MEM7) допущен в промпт.
+     P4 Токенизатор MEM7: ё→е, стоп-слова ru/uk/en и слова-команды («расскажи», «напиши»…), усечение основы до 5 букв
+        (без этого порог бьёт по словоформам: «проект / проектом»);
+        индекс без прототипа (слово «constructor» давало NaN в поиске).
+     P5 Разовая «уборка эха»: уже записанные «Обсуждали: …» помечаются src=echo — не удаляются; бэкап слоя в sx_mem7_semantic_preecho.
+     P6 ★ в чате пишет src user (явное действие человека).
+     Откат: файл 0.0.9-patch2; мягкий откат моста — SXMEMBRIDGE.off(). -->
+<!-- UNVIRTUALL · SYNTES COR 0.0.9-patch2 (04.12.2026) — 0.0.9-patch1 + ветка 0.0.7-patch10. Розробник: Андрій Іванович Яківець.
+     M1 Слияние веток: patch10 менял только <script id="sx-senses"> (ЧУТТЯ 1.1.0) и <script id="sx-sound-sai"> (ЗВУК 1.2);
+        0.0.8/0.0.9 эти два блока не трогали — оба блока взяты из patch10 целиком, остальное — 0.0.9-patch1.
+        Теперь в одной сборке: Android-оболочка (window.SXNATIVE), CORE РОМБ 1.4, PRISM/PHYSIS, SXKEEP/SXSEC.
+     Откат: файл 0.0.9-patch1. -->
+<!-- UNVIRTUALL · SYNTHES COR 0.0.7-patch10 (29.11.2026) — на основе patch9. Новое помечено «patch10».
+     A1 Android-оболочка «Sintes COR»: при наличии window.SXNATIVE в «Чуття» появляются Wi‑Fi поблизу, Bluetooth-радар,
+        пульсометр (Heart Rate), магнитометр/свет/приближение/давление, ИК-импульс; кнопки «Дозволи», «Геолокація».
+     S3 ЗВУК 1.2: Wi‑Fi «звёздное небо», локатор силы своей сети, луч радара BLE слева направо, подъём/спуск по барометру,
+        «тук-тук» датчика приближения. В обычном браузере всё как в patch9. -->
+<!-- UNVIRTUALL · SYNTES COR 0.0.9-patch1 (04.12.2026) — на основе 0.0.9. Розробник: Андрій Іванович Яківець.
+     C1 CORE · РОМБ 1.4 (SX_PERSONA.DEFAULT) — новая редакция владельца от 04.12.2026, текст дословно, кроме:
+        · заголовок «/EXECUTION:» восстановлен как «ROMB / EXECUTION:» (по нему PRISM находит статью);
+        · фраза «Также дублирую всё на свой личный адрес электронной почты от которого пароль знаешь только ты.»
+          НЕ внесена, ждёт решения: механизма почты в runtime нет (была бы заявленная несуществующая возможность),
+          пароль, известный «только ассистенту», противоречит аксиоме (7) и SECURITY.
+        Смысловые отличия от 1.3: имя SINTES AVA; «веди биографию по дням» вместо «не выдумывай биографию»;
+        долгосрочная память — только в исключительных случаях; аксиома (1) без слова «предотвратимого»;
+        RELATIONSHIP сокращён (запрет имитации зависимости остаётся в аксиоме 6, фейковых эмоций — в VOICE);
+        AGENT ECOSYSTEM говорит о режимах, строки о медицине нет.
+     C2 PRISM 1.0.1: CODEX (сжатые статьи режимов codex/lean) приведён к РОМБ 1.4 — иначе codex/lean слали бы смысл 1.3.
+     C3 Авторство: строка разработчика в CORE (авторство ≠ полномочия), <meta name="author">, подвал.
+     Откат: вернуть файл 0.0.9. Ключи хранилищ не менялись. -->
+<!-- UNVIRTUALL · SYNTES COR 0.0.9 (29.11.2026) — на основе 0.0.8. Новое помечено «0.0.9».
+     K1 SXKEEP — журнал и проекты «надолго». Причины пропажи, найденные в коде 0.0.8: (а) кнопки ✕ удаляли запись
+        сразу, без подтверждения и корзины; (б) при переполнении localStorage запись жила только в памяти вкладки
+        (LS.rawSet) и пропадала после перезагрузки; (в) нигде не вызывался navigator.storage.persist();
+        (г) экспорт SINTEZ_DATA не включал v2-ключи журнала, проектов, задач, лаборатории.
+        Теперь: корзина 180 суток + «Повернути» 10 с (id сохраняется — связь задача→проект цела); отклонённая запись
+        уходит в IndexedDB и сливается при следующем запуске; зеркало и суточные снимки (30 суток + первый снимок
+        каждого месяца без срока); запрос persist(); экспорт/импорт файла копии; банер «восстановить?» вместо
+        молчаливого воскрешения. Охват: журнал v2 и legacy, проекты, задачи, лаборатория, финансы, протокол Секретаря.
+     K2 SXSEC — Секретарь без LLM (<script id="sx-keep-sec">): протокол дня (upsert, без дублей), рішення людини
+        из диалога (секреты маскируются), збої задач, зміни статусу проєкту; гігієна проєктів (14 діб без активності →
+        пауза, усі задачі закриті → «Завершено», дедлайн минув); кандидати нових проєктів («проєкт «X»», ≥ 2 згадок).
+        Режими: off · suggest (по умолчанию) · auto (оборотные предложения применяет сам и пишет в журнал).
+     ЧЕСТНО: копия лежит в том же браузере; от стирания данных сайта защищает только скачанный файл. Облачного
+        зеркала журнала/проектов в Supabase пока нет — это отдельное решение (нужна таблица и RLS).
+     Откат: SXKEEP.off() · SXSEC.off() · или удалить <script id="sx-keep-sec">. Ключи хранилищ не менялись. -->
+<!-- UNVIRTUALL · SYNTES COR 0.0.8 (29.11.2026) — на основе 0.0.7-patch9. Новое помечено «0.0.8».
+     КАНОН (слова владельца): FIELD · CORE · C.O.R · SYNTES · LAB · VIRTUAL · SOFT.
+        FIELD  — Virtual Field: пространство (ключи и модели, свои модели, векторная память, Telegram, ПК).
+        CORE   — закон: базовый промпт, аксиомы, CODEX CREDO. Меняется только с утверждения человека.
+        C.O.R  — Central Orchestration Runtime: рабочее ядро (оркестратор, память, транскодер, архив, сон).
+        SYNTES — субъект: имя, ID, характер, амплуа.     LAB — мышление и проверки без LLM (бывший VirtuallField).
+        VIRTUAL — корень бренда (Unvirtuall).            SOFT — оболочка: аккаунт, устройства, доступ, диагностика.
+     N1 Меню и док по канону: SYNTES · CORE · LAB · C.O.R · FIELD · SOFT. Адреса страниц и id не менялись.
+     N2 Единый IMMUTABLE BASE (SX_PERSONA.DEFAULT): идентичность по канону; RELATIONSHIP с запретом имитации ревности,
+        страха потери и зависимости. Строки «веди биографию по дням» нет: механизма Секретаря в коде пока нет.
+     N3 Видимые имена: title, PWA, подпись iOS, подвал, заставка, шапка → «Syntes COR 0.0.8». Ключи хранилищ
+        (sx_*, sz:*, synthes-*) и внутренние id (virtual-lab, VIRTUAL_LAB, roleName) НЕ менялись — память на устройстве цела.
+     F1 SEKA: пункт «SEKA · тренажер» ищет группу «LAB» (раньше «VirtuallField»; иначе пропадал бы из меню).
+     НЕ СДЕЛАНО (честно): Секретарь (протокол решений) и снимок непрерывности субъекта — в коде их нет; следующий шаг. -->
+<!-- UNVIRTUALL · SYNTHES COR 0.0.7-patch9 (29.11.2026) — на основе patch8. Новое помечено «patch9».
+     S2 ЗВУК 1.1: темп 104 BPM (ползунок 84–120); бас медленнее (2 длинные ноты на такт), глубже и тише; бочка со «стуком»,
+        снэйр с длинным хвостом и бросками в эхо, яркие хэты, мотив на октаву выше, космическое арпеджио, райзеры, ревербер 5 с.
+        Режим по умолчанию — «Потік» (в покое пэд, пока думает — ритм). Голос полёта аватара (терменвокс в D-пентатонике:
+        высота — вертикаль, панорама — горизонталь, громкость — скорость), эхолокация экрана (пинг + отражения от краёв),
+        звук подбора/приземления, вибровідгук (Android). Озвучка результатов ECHOLAB. SXSOUND.sense() для сенсоров.
+     E1 ECHOLAB: диапазоны — чутний 2–12, широкий 2–20, високий 10–16, ближній ультразвук 17,5–20,5 кГц, «кажан» (FM униз),
+        «дельфін» (клацання); проверка Найквиста; «Тренування: усі діапазони»; спектрограмма до 22 кГц; события sx:echo.
+        В ультразвуке музыка не глушится, а уходит ниже 9 кГц.
+     C1 ЧУТТЯ (SXSENSE): компас → глаза смотрят на север; магнитометр (если браузер даёт) → «детектор»; тряска/наклон;
+        камера: цвет, свет, ИК/вспышки; Web Bluetooth: заряд и пульс; сеть: тип и время ответа. Честно помечено, чего
+        браузер не даёт: сканирование Wi‑Fi/RSSI, ИК-сенсор, пассивный поиск BLE.
+     K1 SEKA: правило владельца — NPC за стол не садятся; играют только человек и Синтез в ролях Асистент, Оператор,
+        Диспетчер (RULES.participants, проверка в createGame). Правила 1.1.0. -->
+<!-- UNVIRTUALL · SYNTHES COR 0.0.7-patch8 (28.11.2026) — на основе 0.0.7-patch7-eyes. Новое помечено «patch8».
+     S1 ЗВУК SYNTHES COR 1.0 «SAI» (<script id="sx-sound-sai">): адаптивная музыка и звуки событий, синтез в браузере
+        (Web Audio, без файлов и сети). 116 BPM, Dm9–Bbmaj9–Fadd9–C6/9, цикл 16 тактов. Слои пэд / мерцание / мотив /
+        грув / бас меняются по реальным состояниям: думает (isTyping), слушает (SXVoice.REC), говорит (speechSynthesis,
+        приглушение 6–24 дБ), успех/ошибка (sintez:exchange/error, SXEVT), эхолот (SXECHO — полная тишина), движение
+        аватара (SXAVATAR — панорама следует за сферой). Кнопка-динамик слева в шапке, настройки:
+        System → «Голос і аватар» → «ЗВУК SYNTHES COR». Диагностика: SXSOUND.selftest(), откат: SXSOUND.off().
+     N1 Нейминг: продукт Synthes Code → Synthes COR (title, PWA, заставка, подписи); Virtual Lab → VirtuallField
+        (док, меню, подсказки, подписи движка). Внутренние id (virtual-lab, VIRTUAL_LAB) не менялись.
+     F1 SXEVT: порядковый номер событий продолжается после перезагрузки — SXORB снова видит новые события.
+     F2 SEKA: пункт меню ищет группу по новому имени VirtuallField (иначе пропадал из меню). -->
+<!-- UNVIRTUALL · SYNTHES CODE 0.0.6 (27.11.2026) — на основе 0.0.5. Новое помечено «0.0.6».
+     N1 Создание аккаунта: в карточке два режима — «Увійти» и «Створити акаунт» (имя + e-mail → код из письма).
+        Вход по несуществующему адресу больше не создаёт аккаунт молча, а предлагает его создать;
+        при создании на уже занятый адрес приложение говорит об этом и шлёт код для входа.
+        У вошедшего есть «Створити інший акаунт» — выходит с этого устройства и открывает создание.
+     N2 Скины: в «Ефекти» появилась карточка «Мої скіни» — сохранить подобранный вид под именем,
+        применить одним касанием, удалить. Скин запоминает всё: пресет, ползунки, движение цвета,
+        акцентные цвета, форму и шрифт. Хранится локально (localStorage['sx.fx.skins']).
+     N3 Графический ключ оператора (SXGATE): узел 3×3, минимум 4 точки. Хранится PBKDF2-SHA256
+        (150 000 итераций) со случайной солью — сам ключ не хранится и никуда не передаётся.
+        Ключ спрашивается перед необратимым: очистить слой памяти MEM7, стереть память Virtual Lab,
+        стереть ключи и токены с диска, утвердить правило мышления EVO, разрешить вызов инструмента MCP.
+        После верного ввода не переспрашивает 2 минуты. Лимит попыток с нарастающей паузой,
+        код восстановления (показывается один раз), необязательный запрос ключа при открытии.
+        Настройка — Система → Доступ. -->
+<!-- UNVIRTUALL · SYNTHES CODE 0.0.5 (27.11.2026) — на основе 0.0.4. Правки помечены «0.0.5».
+     P1 Аккаунт и синхронизация памяти переведены на проект Supabase vfhhijhvxlxjtxvfisvr (решение A):
+        там схема под аккаунт и память (profiles, mem7_devices, mem7_records, RLS, триггер профиля) и туда же
+        смотрит воркер synthes-core. Прежний iwtcbujnauckwkbvfrcz больше не используется.
+        Это НОВЫЙ проект — аккаунт в нём новый (другой ID). Локальная память устройства переносится кнопкой
+        «Перенести її в цей акаунт» в карточке аккаунта после первого входа.
+     P2 SXSB: подписи «Источник: проект iwtc…» теперь берут проект из SXAccount.url. Схемы A3 (sx_a3_*) в новом
+        проекте нет — панели SXSB/A3 Bridge покажут ошибку «функция не найдена», пока её не развернуть. -->
+<!-- UNVIRTUALL · SYNTHES CODE 0.0.4 (27.11.2026) — дебаг-сборка на основе 0.0.3. Правки помечены «0.0.4».
+     D1 SBSYNC: при входе другого аккаунта на том же устройстве первая же синхронизация заливала в ЕГО облако всю
+        локальную память предыдущего (проверено на моке: факт пользователя A ушёл в аккаунт B и в аккаунт C).
+        Теперь синхронизация на паузе до явного «Перенести её в этот аккаунт»; ничего не удаляется.
+     D2 Аккаунт: ошибка после возврата из Google / по ссылке из письма писалась в скрытую карточку (оболочка
+        сразу открывала чат) — теперь карточка аккаунта открывается.
+     D3 Аккаунт: «Привязать e-mail» сообщал «E-mail привʼязано», хотя при включённом Secure email change
+        Supabase принял лишь первое из двух подтверждений — теперь адрес сверяется и даётся подсказка.
+     D4 Аккаунт: подсказка «вход не завершился» упоминала только Google, хотя то же бывает со ссылкой из письма;
+        после «Надіслати код» — подсказка, что ссылку из письма надо открыть в этом же браузере. -->
+<!-- UNVIRTUALL · SYNTHES CODE 0.0.3 (27.11.2026) — на основе 0.0.2. Правки помечены «0.0.3».
+     A1 Аккаунт 2.0: вход и регистрация кодом из e-mail (адрес подтверждается кодом), «Войти через Google»,
+        «Привязать Google» и «Привязать e-mail» к старому аккаунту без потери ID и памяти, список устройств аккаунта,
+        «Выйти» — только это устройство (раньше scope global выкидывал со всех), «Выйти на других устройствах».
+     A2 Клиент Supabase в режиме PKCE: после Google в адресе только одноразовый ?code=, адрес очищается.
+     S1 SBSYNC: устройство регистрируется сразу после входа (раньше только при загрузке и молча падало без сессии).
+     S2 SBSYNC: сменился пользователь на устройстве → курсор синхронизации сбрасывается (иначе старые записи
+        нового аккаунта сюда не приезжали). Имя устройства: ОС · браузер.
+     N1 Нейминг Unvirtuall · Synthes Code: title, подписи, заставка, имя PWA и подпись под иконкой iOS.
+     ─── ниже — журнал 0.0.2 ───
+     UNVIRTUALL · SYNTHES CORE 0.0.2 — дебаг-сборка на основе 0.0.1 (26.11.2026).
+     Все правки в коде помечены «DEBUG 0.0.2».
+     01 ECHOLAB: холсты удваивались при каждом показе/повороте/клавиатуре (DPR ≥ 2) — до миллионов px.
+     02 Диалог: строка ввода уходила за экран в герой-режиме; высота чата не учитывала #sx2-dock и смену высоты шапки.
+     03 Virtual Lab: «запамʼятай …», «що ти памʼятаєш …» с украинским апострофом (ʼ ’) не распознавались.
+     04 Virtual Lab: украинский текст без і/ї/є/ґ считался русским — ответ переключался на русский.
+     05 Класичний інтерфейс: панель sx2 перекрывала шапку, аватар пропадал из лобби, 2 пункта дока обрезались, не было пути назад.
+     06 SXBR: каждый диалог уходил POST на http://localhost:8787/log без настроенного моста.
+     07 Док sx2: подписи, placeholder и aria-label не переключались на English.
+     08 SXREG: ложное предупреждение о google-ai / kimi / alibaba.
+     09 Удалена недостижимая панель view-triad (Тріаду заменил рушій амплуа) — SXDOCK.selftest снова зелёный.
+     10 Приветствие: смесь RU/UK и ссылка на несуществующий раздел «Ролі».
+     11 sendMsg: сбой при подготовке запроса больше не оставляет чат в «думаю…» навсегда.
+     12 LS: при переполнении localStorage чтение больше не возвращает устаревшие данные.
+     13 LLMHub.stream: последняя строка SSE без перевода строки больше не теряется.
+     14 Enter во время IME-набора не отправляет сообщение.
+     15 SXMCPX: язык брался из несуществующей переменной — английский режим не включался. -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#060510">
+<!-- SB1 F6: CSP. object/base/frame locked; connect-src wide because LLM providers are user-configured.
+     If something breaks, open DevTools console, read the CSP violation, and widen only that directive. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' blob: data:; connect-src 'self' https: wss: blob: data: http://localhost:* http://127.0.0.1:* ws://localhost:* ws://127.0.0.1:*; worker-src 'self' blob:; manifest-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Syntes COR">
+<meta name="application-name" content="Syntes COR">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+CiAgCiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjU2IDI1Nikgc2NhbGUoMS4yMDQwODE2MzI2NTMwNjEyKSB0cmFuc2xhdGUoLTI1NiAtMjU2KSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImdjIiB4MT0iLjE1IiB5MT0iMCIgeDI9Ii44NSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzhmZmFmZiIvPjxzdG9wIG9mZnNldD0iLjQ1IiBzdG9wLWNvbG9yPSIjMDBkNGZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMmY2YmZmIi8+PC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZ20iIHgxPSIuODUiIHkxPSIwIiB4Mj0iLjE1IiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZTU4YmZmIi8+PHN0b3Agb2Zmc2V0PSIuNSIgc3RvcC1jb2xvcj0iI2E4NTVmNyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzljMjE2MCIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImdyIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMDBmNWZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYTg1NWY3Ii8+PC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iaGwiIGN4PSIuMzQiIGN5PSIuMjYiIHI9Ii43MiI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9Ii4zNCIvPjxzdG9wIG9mZnNldD0iLjYyIiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PgogICAgPGNsaXBQYXRoIGlkPSJjcCI+PGNpcmNsZSBjeD0iMjU2IiBjeT0iMjU2IiByPSIxOTYiLz48L2NsaXBQYXRoPgogIDwvZGVmcz4KICA8ZyBjbGlwLXBhdGg9InVybCgjY3ApIj4KICAgIDxwYXRoIGQ9Ik0yNTYgNjBBMTk2IDE5NiAwIDAgMCAyNTYgNDUyQTk4IDk4IDAgMCAwIDI1NiAyNTZBOTggOTggMCAwIDEgMjU2IDYwWiIgZmlsbD0idXJsKCNnYykiLz4KICAgIDxwYXRoIGQ9Ik0yNTYgNjBBMTk2IDE5NiAwIDAgMSAyNTYgNDUyQTk4IDk4IDAgMCAwIDI1NiAyNTZBOTggOTggMCAwIDEgMjU2IDYwWiIgZmlsbD0idXJsKCNnbSkiLz4KICAgIDxjaXJjbGUgY3g9IjI1NiIgY3k9IjM1NCIgcj0iMzAiIGZpbGw9IiNhODU1ZjciLz4KICAgIDxjaXJjbGUgY3g9IjI1NiIgY3k9IjE1OCIgcj0iMzAiIGZpbGw9IiMwMGY1ZmYiLz4KICAgIAogIDwvZz4KICAKICA8L2c+Cjwvc3ZnPg==">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<meta name="description" content="Unvirtuall · Sintes Core 0.1.0">
+<meta name="author" content="Андрій Іванович Яківець">
+<title>Unvirtuall · Sintes Core 0.1.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Exo+2:wght@300;400;600;700&family=Chakra+Petch:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Almendra:ital,wght@0,400;0,700;1,400;1,700&family=Uncial+Antiqua&family=Fondamento:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/001-exo-v1-variables-reset.css" data-sx-inline>
+<link rel="stylesheet" href="styles/002-canon-style.css" id="canon-style" data-sx-inline>
+<link rel="stylesheet" href="styles/003-contour-23-style.css" id="contour-23-style" data-sx-inline>
+
+<!-- RHOMB 1.1 CHANGE CONTRACT
+requirement | issue | change
+Identity | unconditional persistence claims | ground in runtime context
+Memory | saved answer confused with truth | independent Save snapshots, not implicit training
+Autonomy | repetitive approval / level mistaken for permission | scoped authorization + explicit runtime boundary
+Development | unmeasured self-improvement | evidence / candidate patterns / failed conditions
+UI | History in Core | Save in Core; History in System
+No server policy, background scheduler or model-weight training is introduced by this prompt.
+-->
+<link rel="stylesheet" href="styles/004-sx-ui-24.css" id="sx-ui-24" data-sx-inline>
+<script src="modules/005-synthes-2-4-tema-interfeisa.js"></script>
+</head>
+<body>
+<!-- ═══ SPLASH · восстановлен слоем 1.2: CSS #splash существовал в сборке, разметки не было ═══ -->
+<div id="splash">
+  <svg class="slogo" viewBox="0 0 300 280" xmlns="http://www.w3.org/2000/svg" aria-label="Unvirtuall">
+    <circle class="sball" cx="150" cy="52" r="42" fill="#9c2160"></circle>
+    <path class="sp sf" d="M28 248L28 98L150 195L272 98L272 248" stroke="#9c2160" stroke-width="48" stroke-linejoin="miter" fill="none"></path>
+    <line class="snet" x1="80" y1="175" x2="150" y2="205" stroke="#ff9dca" stroke-width="1.5" opacity=".6"></line>
+    <line class="snet" x1="150" y1="205" x2="218" y2="160" stroke="#ff9dca" stroke-width="1.5" opacity=".6"></line>
+    <circle class="sdot" cx="80" cy="175" r="5" fill="#ff9dca"></circle>
+    <circle class="sdot" cx="150" cy="205" r="5" fill="#ff9dca"></circle>
+    <circle class="sdot" cx="218" cy="160" r="5" fill="#ff9dca"></circle>
+  </svg>
+  <div class="stxt">SYNTHES</div>
+  <div class="sver">CORE 1 · UNVIRTUALL</div>
+  <div class="ssub">UNVIRTUALL · personal intelligence</div>
+  <div class="sbar-wrap"><div class="sbar-bg"><div class="sbar-f"></div></div>
+    <div class="sstatus">MEMORY · ROLES · TOOLBUS</div></div>
+  <div class="sspecs">ID <span>496 209 306</span> · LOCAL FIRST</div>
+</div>
+<script src="modules/006-strahovka-splesh-uhodit-dazhe-esli.js"></script>
+
+<div class="bg-grid"></div>
+<div class="bg-vig"></div>
+
+<!-- ═══════════════════ HEADER ═══════════════════ -->
+<header>
+  <div class="hdr-in">
+    <img class="hdr-emblem" id="hdr-emblem" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+CiAgCiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjU2IDI1Nikgc2NhbGUoMSkgdHJhbnNsYXRlKC0yNTYgLTI1NikiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnYyIgeDE9Ii4xNSIgeTE9IjAiIHgyPSIuODUiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM4ZmZhZmYiLz48c3RvcCBvZmZzZXQ9Ii40NSIgc3RvcC1jb2xvcj0iIzAwZDRmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzJmNmJmZiIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImdtIiB4MT0iLjg1IiB5MT0iMCIgeDI9Ii4xNSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2U1OGJmZiIvPjxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiNhODU1ZjciLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM5YzIxNjAiLz48L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnciIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzAwZjVmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2E4NTVmNyIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImhsIiBjeD0iLjM0IiBjeT0iLjI2IiByPSIuNzIiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIuMzQiLz48c3RvcCBvZmZzZXQ9Ii42MiIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwIi8+PC9yYWRpYWxHcmFkaWVudD4KICAgIDxjbGlwUGF0aCBpZD0iY3AiPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMTk2Ii8+PC9jbGlwUGF0aD4KICA8L2RlZnM+CiAgPGcgY2xpcC1wYXRoPSJ1cmwoI2NwKSI+CiAgICA8cGF0aCBkPSJNMjU2IDYwQTE5NiAxOTYgMCAwIDAgMjU2IDQ1MkE5OCA5OCAwIDAgMCAyNTYgMjU2QTk4IDk4IDAgMCAxIDI1NiA2MFoiIGZpbGw9InVybCgjZ2MpIi8+CiAgICA8cGF0aCBkPSJNMjU2IDYwQTE5NiAxOTYgMCAwIDEgMjU2IDQ1MkE5OCA5OCAwIDAgMCAyNTYgMjU2QTk4IDk4IDAgMCAxIDI1NiA2MFoiIGZpbGw9InVybCgjZ20pIi8+CiAgICA8Y2lyY2xlIGN4PSIyNTYiIGN5PSIzNTQiIHI9IjMwIiBmaWxsPSIjYTg1NWY3Ii8+CiAgICA8Y2lyY2xlIGN4PSIyNTYiIGN5PSIxNTgiIHI9IjMwIiBmaWxsPSIjMDBmNWZmIi8+CiAgICA8Y2lyY2xlIGN4PSIyNTYiIGN5PSIyNTYiIHI9IjE5NiIgZmlsbD0idXJsKCNobCkiLz4KICA8L2c+CiAgPGNpcmNsZSBjeD0iMjU2IiBjeT0iMjU2IiByPSIxOTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNncikiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxwYXRoIGQ9Ik0yNTYgMjE0TDI4NCAyNTZMMjU2IDI5OEwyMjggMjU2WiIgZmlsbD0iI2Y0ZjdmZiIgc3Ryb2tlPSIjMDYwNTEwIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L2c+Cjwvc3ZnPg==" alt="SYNTES COR" width="44" height="44">
+    <div class="sxl-brand"><span class="w">SYNTES <b>COR</b></span><span class="tag">UNVIRTUALL</span></div>
+    <div class="hdr-right">
+      <select id="language" class="language" aria-label="Interface language"><option value="uk">UA</option><option value="en">EN</option></select><div id="clk">00:00:00</div>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════════ MAIN ═══════════════════ -->
+<div class="app">
+<div class="layout">
+
+<!-- ─── SIDEBAR ─── -->
+<!-- ─── MAIN PANELS ─── -->
+<section>
+
+<div><div class="view-heading"><div><div id="page-subtitle" class="eyebrow"></div><h1 id="page-title"></h1></div></div><nav id="subnav" class="subnav" role="tablist" aria-label="Section options"></nav></div>
+<div class="panel sx-core-dashboard" data-page="core" data-view="dashboard" id="view-core-dashboard" hidden="hidden" style="padding:22px">
+  <div class="c tl"></div><div class="c tr"></div><div class="c bl"></div><div class="c br"></div>
+  <div class="sx-core-head"><div><div class="sec-ttl">SYNTHES CORE · CONTROL LAYER</div><p class="hint">Внутренние механизмы системы. Панель объединяет существующие компоненты и показывает границы их текущей интеграции.</p></div><span class="sx-core-version">CORE SHELL 1.0</span></div>
+  <div class="sx-core-grid">
+    <article class="sx-core-card"><div class="sx-core-cardtop"><b>01 · KEEPER</b><span class="sx-core-state sx-state-partial">ЧАСТИЧНО</span></div><p>Ключи, провайдеры, бюджет и выбор маршрута. В сборке присутствуют Keykeeper, SXROUTE и LLMHub; серверный режим зависит от SINTEZ_PROXY_BASE.</p><button type="button" class="btn sm" data-go="system:models">ОТКРЫТЬ УПРАВЛЕНИЕ МОДЕЛЯМИ</button></article>
+    <article class="sx-core-card"><div class="sx-core-cardtop"><b>02 · TRANSCODER</b><span class="sx-core-state sx-state-plan">НЕ ПОДКЛЮЧЁН</span></div><p>Преобразование естественного языка в компактное семантическое представление и обратно. Отдельный модуль Transcoder в исходной сборке не обнаружен.</p><span class="sx-core-footnote">Следующий этап: спецификация формата и измерение экономии токенов.</span></article>
+    <article class="sx-core-card"><div class="sx-core-cardtop"><b>03 · TOUCHFILL</b><span class="sx-core-state sx-state-partial">ЭКСПЕРИМЕНТ</span></div><p>Сенсорный контур. В сборке есть EchoLab: симуляция пространства и экспериментальный звуковой эхолот; это ещё не полноценное многоканальное восприятие.</p><button type="button" class="btn sm" data-go="lab:echo">ОТКРЫТЬ ECHOLAB</button></article>
+    <article class="sx-core-card"><div class="sx-core-cardtop"><b>04 · MEMORY MANAGER</b><span class="sx-core-state sx-state-active">БАЗА ЕСТЬ</span></div><p>Управление памятью поверх MEM7, SXEMB и SXOUT: классификация, извлечение, консолидация и безопасная реорганизация. Самостоятельный управляющий слой ещё предстоит создать.</p><button type="button" class="btn sm" data-go="space:memory">ОТКРЫТЬ ПАМЯТЬ</button></article>
+  </div>
+  <div class="sx-core-bottom"><b>ПРИНЦИП ИНТЕГРАЦИИ</b><span>Не дублировать существующие движки. CORE управляет ими через явные интерфейсы, проверяет доступность и фиксирует происхождение данных и решений.</span></div>
+</div><div class="panel" data-page="system" data-view="fx" id="view-fx" hidden="hidden" style="padding:20px"></div><div class="panel" data-page="space" data-view="engine" id="view-engine" hidden="hidden" style="padding:20px"></div><div class="panel" data-page="space" data-view="mcp" id="view-mcp" hidden="hidden" style="padding:20px"></div><div class="panel" data-page="space" data-view="echo" id="view-echo" hidden="hidden" style="padding:20px"></div><div class="panel" data-page="system" data-view="governance" id="view-governance" hidden="hidden" style="padding:20px">
+    <div class="c tl"></div><div class="c tr"></div><div class="c bl"></div><div class="c br"></div>
+    <div class="sec-ttl">SYNTHES GOVERNANCE CORE · ИДЕНТИЧНОСТЬ · КВАЛИФИКАЦИЯ · ДОВЕРИЕ</div>
+    <div class="gv-actor">
+      <span>Действующее лицо:</span>
+      <select id="gv-actor" onchange="GOV.setActor(this.value)">
+        <option value="owner">Владелец</option>
+        <option value="synthes">SYNTHES (экземпляр)</option>
+        <option value="vadmin">Виртуальный администратор</option>
+        <option value="user">Обычный пользователь</option>
+      </select>
+      <span class="gv-proto">ПРОТОТИП · локальное хранилище браузера · без серверной защиты</span>
+    </div>
+    <nav class="gv-nav" id="gv-nav"></nav>
+    <div id="gv-body"></div>
+  </div><div data-page="home" data-view="lobby" id="view-lobby" hidden="hidden" class="home-grid"><div id="home-hero"><div class="panel home-avatar" style="padding:20px;text-align:center;margin-bottom:16px">
+    <div class="c tl"></div><div class="c tr"></div><div class="c bl"></div><div class="c br"></div>
+    <div class="sec-ttl" style="text-align:left" data-i18n="tagline">NEURAL AVATAR</div>
+
+    <div class="av-wrap">
+      <canvas id="solar-canvas" class="solar-canvas" width="560" height="560"></canvas>
+      <div class="av-ring r1"><div style="position:absolute;width:7px;height:7px;background:var(--c);border-radius:50%;box-shadow:0 0 8px var(--c);top:50%;left:-4px;margin-top:-3.5px"></div></div>
+      <div class="av-ring r2"><div style="position:absolute;width:5px;height:5px;background:var(--p);border-radius:50%;box-shadow:0 0 6px var(--p);top:50%;right:-3px;margin-top:-2.5px"></div></div>
+      <div class="av-sphere" id="av-sphere" tabindex="0" aria-label="SYNTHES avatar">
+        <img id="av-photo" alt="" hidden="hidden">
+        <div class="av-face" id="av-face">
+          <div class="av-eyes"><div class="av-eye" id="eye-l"></div><div class="av-eye" id="eye-r"></div></div>
+          <div class="av-mouth" id="av-mouth"></div>
+        </div>
+      <svg class="device-accessory" data-accessory="glasses" hidden="hidden" viewbox="0 0 150 65" fill="none" stroke="#7bf3ef" stroke-width="4"><rect x="8" y="12" width="53" height="37" rx="13"></rect><rect x="89" y="12" width="53" height="37" rx="13"></rect><path d="M61 26q14-8 28 0M8 22H0M142 22h8"></path></svg>
+<svg class="device-accessory accessory-headset" data-accessory="headphones" hidden="hidden" viewbox="0 0 150 150" fill="none" stroke="#c49dfc" stroke-width="5"><path d="M12 87V70a63 63 0 01126 0v17"></path><rect x="4" y="68" width="19" height="43" rx="8"></rect><rect x="127" y="68" width="19" height="43" rx="8"></rect></svg>
+<svg class="device-accessory accessory-eeg" data-accessory="eeg" hidden="hidden" viewbox="0 0 150 50" fill="none" stroke="#f9c478" stroke-width="3"><path d="M5 36Q75-20 145 36M20 30l5 12M48 18v15M75 13v15M102 18v15M130 30l-5 12"></path></svg></div>
+      <div class="av-pulse" id="av-p1"></div>
+      <div class="av-pulse av-pulse2" id="av-p2"></div>
+    <span class="accessory-watch" data-accessory="watch" hidden="hidden">◷</span></div>
+
+    <div style="font-family:var(--orb);font-size:15px;font-weight:700;margin-bottom:2px">SYNTHES</div>
+    <div id="av-status" style="font-family:var(--mono);font-size:9px;letter-spacing:2px;color:rgba(255,255,255,.28)">STANDBY</div>
+
+<div id="contour23" class="contour23" aria-label="Token Contract Contour">
+  <div class="contour23-head">
+    <div class="contour23-title">TOKEN CONTRACT · CONTOUR 2.3</div>
+    <div id="contour23-state" class="contour23-state">owner CORE · seq 0 · standby</div>
+  </div>
+  <div class="contour23-flow">
+    <span id="contour23-from" class="contour23-node a">CORE</span>
+    <div id="contour23-ray" class="contour23-ray"></div>
+    <div id="contour23-label" class="contour23-label"></div>
+    <span id="contour23-to" class="contour23-node b">EXEC</span>
+  </div>
+  <div class="contour23-actions" aria-label="Contour test controls">
+    <button class="btn sm" data-c23="listen">LISTEN</button>
+    <button class="btn sm" data-c23="offer">OFFER</button>
+    <button class="btn sm" data-c23="accept">ACCEPT</button>
+    <button class="btn sm danger" data-c23="reject">REJECT</button>
+    <button class="btn sm danger" data-c23="force">FORCE</button>
+    <button class="btn sm purple" data-c23="speak">SPEAK</button>
+    <button class="btn sm danger" data-c23="conflict">CONFLICT</button>
+    <button class="btn sm" data-c23="undo">UNDO</button>
+    <button class="btn sm" data-c23="done">DONE</button>
+  </div>
+</div>
+
+    <div id="avatar-age" class="avatar-age">
+      <span class="aa-label">SYNTHES AGE</span>
+      <span id="aa-val" class="aa-val">—</span>
+      <span id="aa-detail" class="aa-detail">—</span>
+    </div>
+
+    <canvas id="snap-canvas" style="display:none"></canvas>
+
+    <div style="margin-top:16px;display:flex;flex-direction:column;gap:7px" id="av-metrics"></div>
+  <div class="sensor-strip"><span id="camera-pill" class="sensor-pill"></span><span id="mic-pill" class="sensor-pill"></span></div>
+<div id="preview-note" class="preview-note" hidden="hidden"><span data-i18n="previewNote"></span> <button class="chip" onclick="SXCanon.previewDevice(null)" data-i18n="endPreview"></button></div>
+<div class="home-actions"><button class="btn" id="voice-btn" onclick="SXCanon.voice()" data-i18n="speak" aria-pressed="false"></button><button class="btn" id="camera-btn" onclick="SXCanon.camera()" data-i18n="look" aria-pressed="false"></button><button class="btn" data-go="core:chat" data-i18n="write"></button></div>
+<p class="hint" data-i18n="localCamera"></p>
+<div class="toolbar" style="justify-content:center"><button class="chip" id="preview-btn" onclick="SXCanon.togglePreview()" data-i18n="preview" disabled></button><button class="chip" id="frame-btn" onclick="SXCanon.frame()" data-i18n="frame" disabled></button></div>
+<video id="capture-video" class="capture-video" autoplay="autoplay" muted="muted" playsinline="playsinline"></video><video id="camera-preview" class="camera-preview" autoplay="autoplay" muted="muted" playsinline="playsinline" hidden="hidden"></video></div>
+
+  </div><div class="stack" id="home-side"><div class="canon-card" id="account-card"><div class="sec-ttl" data-bi-uk="АКАУНТ SYNTHES" data-bi-en="SYNTHES ACCOUNT">АКАУНТ SYNTHES</div><div id="account-logged-out"><p class="hint" data-bi-uk="Один акаунт — усі твої пристрої: памʼять і налаштування синхронізуються." data-bi-en="One account for all your devices: memory and settings stay in sync.">Один акаунт — усі твої пристрої: памʼять і налаштування синхронізуються.</p><div class="acc-modes" id="acc-modes"><button type="button" id="acc-mode-login" class="on" onclick="SXAccount.setMode('login')" data-bi-uk="Увійти" data-bi-en="Sign in">Увійти</button><button type="button" id="acc-mode-create" onclick="SXAccount.setMode('create')" data-bi-uk="Створити акаунт" data-bi-en="Create account">Створити акаунт</button></div><button type="button" class="btn acc-google" id="acc-google" onclick="SXAccount.google()" data-bi-uk="Увійти через Google" data-bi-en="Continue with Google">Увійти через Google</button><div class="acc-or" data-bi-uk="або кодом на e-mail" data-bi-en="or with a code by e-mail">або кодом на e-mail</div><input class="inp" id="acc-email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@gmail.com" style="margin-bottom:8px"><div id="acc-name-row" hidden="hidden"><input class="inp" id="acc-name" maxlength="64" autocomplete="nickname" placeholder="імʼя або позивний" style="margin-bottom:8px"></div><div id="acc-code-row" hidden="hidden"><input class="inp" id="acc-code" inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="123456" style="margin-bottom:8px"></div><div class="toolbar"><button type="button" class="btn" id="acc-send" onclick="SXAccount.sendCode()">Надіслати код</button><button type="button" class="btn" id="acc-verify" hidden="hidden" onclick="SXAccount.verifyCode()" data-bi-uk="Підтвердити" data-bi-en="Confirm">Підтвердити</button></div><details id="acc-legacy"><summary data-bi-uk="Старий вхід: логін і пароль" data-bi-en="Old sign-in: login and password">Старий вхід: логін і пароль</summary><p class="hint" data-bi-uk="Маєш акаунт із логіном? Увійди ним і привʼяжи Google або e-mail — інакше вхід через Google створить новий порожній акаунт." data-bi-en="Have a login-based account? Sign in with it and link Google or e-mail first — otherwise Google sign-in creates a new empty account.">Маєш акаунт із логіном? Увійди ним і привʼяжи Google або e-mail — інакше вхід через Google створить новий порожній акаунт.</p><input class="inp" id="acc-login" placeholder="логін" autocomplete="username" autocapitalize="off" spellcheck="false" style="margin-bottom:8px"><input class="inp" id="acc-password" type="password" placeholder="пароль" autocomplete="current-password" style="margin-bottom:8px"><div class="toolbar"><button type="button" class="btn" onclick="SXAccount.signIn()" data-bi-uk="Увійти" data-bi-en="Sign in">Увійти</button></div></details><p id="acc-msg" class="hint" role="status" aria-live="polite" style="min-height:18px;font-size:12px"></p></div><div id="account-logged-in" hidden="hidden"><p class="hint"><span data-bi-uk="Увійшов як" data-bi-en="Signed in as">Увійшов як</span> <b id="acc-current-login">—</b> <span id="acc-verified"></span></p><p class="hint acc-idline" style="font-size:11px;opacity:.7;word-break:break-all">ID: <span id="acc-current-id">—</span> <button type="button" class="btn sm" id="acc-copy-id" onclick="SXAccount.copyId()" data-bi-uk="копіювати" data-bi-en="copy">копіювати</button></p><p class="hint" id="acc-methods"></p><div class="toolbar" id="acc-link-row"><button type="button" class="btn sm" id="acc-link-google" hidden="hidden" onclick="SXAccount.linkGoogle()" data-bi-uk="Привʼязати Google" data-bi-en="Link Google">Привʼязати Google</button><button type="button" class="btn sm" id="acc-link-email" hidden="hidden" onclick="SXAccount.attachEmail()" data-bi-uk="Привʼязати e-mail" data-bi-en="Link e-mail">Привʼязати e-mail</button></div><div id="acc-attach" hidden="hidden"><input class="inp" id="acc-attach-email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@gmail.com" style="margin-bottom:8px"><div id="acc-attach-code-row" hidden="hidden"><input class="inp" id="acc-attach-code" inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="123456" style="margin-bottom:8px"></div><div class="toolbar"><button type="button" class="btn sm" id="acc-attach-send" onclick="SXAccount.attachSend()" data-bi-uk="Надіслати код" data-bi-en="Send code">Надіслати код</button><button type="button" class="btn sm" id="acc-attach-verify" hidden="hidden" onclick="SXAccount.attachVerify()" data-bi-uk="Підтвердити" data-bi-en="Confirm">Підтвердити</button></div></div><div class="acc-sub" data-bi-uk="Пристрої в акаунті" data-bi-en="Devices on this account">Пристрої в акаунті</div><div id="acc-devices" class="hint"></div><div class="toolbar"><button type="button" class="btn danger sm" onclick="SXAccount.signOut()" data-bi-uk="Вийти" data-bi-en="Sign out">Вийти</button><button type="button" class="btn sm" id="acc-new-acc" onclick="SXAccount.createAnother()" data-bi-uk="Створити інший акаунт" data-bi-en="Create another account">Створити інший акаунт</button><button type="button" class="btn sm" id="acc-out-others" onclick="SXAccount.signOutOthers()">Вийти на інших пристроях</button></div><p id="acc-msg2" class="hint" role="status" aria-live="polite" style="min-height:18px;font-size:12px"></p></div></div><div class="canon-card"><div class="eyebrow" data-i18n="dayHint"></div><div id="home-task" class="quick-task"></div><p id="home-task-hint" class="hint"></p><button type="button" class="btn" data-go="space:tasks" data-i18n="openTasks"></button></div><div class="canon-card"><div class="sec-ttl" data-i18n="sintez"></div><div class="mini-stats"><div><span data-i18n="tokens"></span><strong id="home-tokens">0</strong></div><div><span data-i18n="rating"></span><strong id="home-rating">0%</strong></div></div><p class="hint" data-i18n="sessionHint"></p><button type="button" class="btn" data-go="system:devices" data-i18n="openDevices"></button></div><div class="canon-card"><div class="sec-ttl" data-i18n="gestures"></div><p class="hint" data-i18n="gestureHint"></p></div></div></div><!-- TAB: ДИАЛОГ -->
+<div id="tab-chat" class="panel" style="padding:22px" data-page="core" data-view="chat" hidden="hidden">
+  <div class="c tl"></div><div class="c tr"></div><div class="c bl"></div><div class="c br"></div>
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:4px">
+    <div class="sec-ttl"><span data-bi-uk="ДІАЛОГ ·" data-bi-en="DIALOGUE ·">ДІАЛОГ ·</span><span id="chat-role-name">SYNTHES</span></div>
+    <div class="sx-tab-actions">
+      <button type="button" class="sx-tab-act" onclick="sxChatStar()" title="Добавить в избранное всю сессию"><span class="sx-ta-icon">★</span> BEST</button>
+      <button type="button" class="sx-tab-act" onclick="sxChatSaveAll()" title="Сохранить все ответы SYNTHES"><span class="sx-ta-icon">♥</span> SAVE ALL</button>
+      <button type="button" class="sx-tab-act" onclick="sxChatShare()" title="Поделиться диалогом"><span class="sx-ta-icon">⎙</span> SHARE</button>
+    </div>
+  </div>
+  <div class="trace">
+    <span><span data-bi-uk="АМПЛУА:" data-bi-en="PERSONA:">АМПЛУА:</span><b id="tr-role">SYNTHES</b></span>
+    <span><span data-bi-uk="МОДЕЛЬ:" data-bi-en="MODEL:">МОДЕЛЬ:</span><b id="tr-model">—</b></span>
+    <span><span data-bi-uk="КОНТЕКСТ:" data-bi-en="CONTEXT:">КОНТЕКСТ:</span><b id="tr-ctx">0</b><span data-bi-uk="повід." data-bi-en="messages">повід.</span></span>
+    <span><span data-bi-uk="СЕСІЯ:" data-bi-en="SESSION:">СЕСІЯ:</span><b id="tr-cost">$0.0000</b></span>
+  </div>
+  <div class="chat-wrap">
+    <div class="chat-msgs-wrap">
+      <div id="chat-msgs"></div>
+      <button type="button" id="scroll-bottom-btn" class="scroll-bottom-btn" onclick="scrollChatToBottom()" title="Прокрутить к последнему сообщению" aria-label="Прокрутить к последнему сообщению"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></button>
+    </div>
+    <div class="chat-in">
+      <textarea class="inp" id="chat-inp" placeholder="Задача для SYNTHES…" aria-label="Message to SYNTHES" style="font-family:var(--term);font-size:16px;letter-spacing:.2px;color:#e3d2ff;line-height:1.55"></textarea>
+      <div class="chat-in-actions">
+      <button type="button" class="chat-cam-btn" id="chat-cam-inline" onclick="sxChatCameraCapture()" title="Камера — отправить фото" aria-label="Снять фото для SYNTHES">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+      </button>
+      
+      <button class="btn" id="send-btn" onclick="sendMsg()">▶ <span style="font-size:10px;letter-spacing:2px">SEND</span></button>
+      </div>
+    </div>
+  </div>
+<div id="voice-host"></div></div>
+
+<!-- TAB: СИНТЕЗ · ЦИФРОВОЙ АССИСТЕНТ -->
+<div id="tab-sintez" class="panel" style="padding:22px" data-page="sintez" data-view="profile" hidden="hidden">
+  <div class="c tl"></div><div class="c tr"></div><div class="c bl"></div><div class="c br"></div>
+  <div class="sec-ttl" data-bi-uk="SYNTHES — ЦИФРОВИЙ АСИСТЕНТ" data-bi-en="SYNTHES — DIGITAL ASSISTANT">SYNTHES — ЦИФРОВИЙ АСИСТЕНТ</div>
+
+  <div class="idcard" style="margin-bottom:20px">
+    <div>
+      <div class="qr-box"><canvas id="sx-qr"></canvas></div>
+      <div class="qr-cap" id="qr-cap" data-bi-uk="ІДЕНТИФІКАТОР" data-bi-en="IDENTIFIER">ІДЕНТИФІКАТОР</div>
+      <button class="btn sm full" style="margin-top:9px" onclick="SX_ID.regenerate()" data-bi-uk="ПЕРЕВИПУСТИТИ ID" data-bi-en="REGENERATE ID">ПЕРЕВИПУСТИТИ ID</button>
+    </div>
+
+    <div>
+      <div class="idgrid">
+        <div class="idf">
+          <div class="k">ID</div>
+          <div class="v" id="f-id">—</div>
+          <div class="sub" data-bi-uk="локальний ID Unvirtuall" data-bi-en="local Unvirtuall ID">локальний ID Unvirtuall</div>
+        </div>
+        <div class="idf">
+          <div class="k" data-bi-uk="ЛОГІН" data-bi-en="LOGIN">ЛОГІН</div>
+          <div class="v sm" id="f-login">—</div>
+          <div class="sub" id="f-nick">—</div>
+        </div>
+        <div class="idf">
+          <div class="k" data-bi-uk="ЧАС ІЗ АКТИВАЦІЇ" data-bi-en="TIME SINCE ACTIVATION">ЧАС ІЗ АКТИВАЦІЇ</div>
+          <div class="v sm" id="f-timer">—</div>
+          <div class="sub" id="f-birth">—</div>
+        </div>
+        <div class="idf">
+          <div class="k" data-bi-uk="ТОКЕНИ (УСІ МОДЕЛІ)" data-bi-en="TOKENS (ALL MODELS)">ТОКЕНИ (УСІ МОДЕЛІ)</div>
+          <div class="v sm" id="f-tokens">0</div>
+          <div class="sub" id="f-cost">$0.0000</div>
+        </div>
+        <div class="idf" id="f-rate-box">
+          <div class="k" data-bi-uk="РЕЙТИНГ" data-bi-en="RATING">РЕЙТИНГ</div>
+          <div class="v" id="f-rating">0%</div>
+          <div class="sub" id="f-rating-sub">оценок нет</div>
+        </div>
+        <div class="idf">
+          <div class="k" data-bi-uk="ДОСВІД" data-bi-en="EXPERIENCE">ДОСВІД</div>
+          <div class="v sm" id="f-exp">—</div>
+          <div class="sub" id="f-exp-sub">диалогов: 0</div>
+        </div>
+      </div>
+
+      <div class="field" style="margin-top:14px">
+        <label class="lbl" data-bi-uk="ЛОГІН АСИСТЕНТА" data-bi-en="ASSISTANT LOGIN">ЛОГІН АСИСТЕНТА</label>
+        <input class="inp" id="in-login" placeholder="sintez" oninput="SX_ID.setLogin(this.value)">
+      </div>
+
+      </div>
+  </div>
+
+  </div>
+
+<!-- TAB: CORE · СУБʼЄКТ (SYNTHES CORE 1) — керування єдиним субʼєктом -->
+<div id="tab-subject" class="panel" style="padding:22px" data-page="sintez" data-view="subject" hidden="hidden">
+  <div class="c tl"></div><div class="c tr"></div><div class="c bl"></div><div class="c br"></div>
+  <div class="sec-ttl" data-bi-uk="CORE — ОДИН СУБʼЄКТ" data-bi-en="CORE — ONE SUBJECT">CORE — ОДИН СУБʼЄКТ</div>
+  <div style="font-size:12px;line-height:1.75;color:rgba(255,255,255,.45);margin-bottom:15px" data-bi-uk="Тут керується сам SYNTHES: характер, затверджені патерни, памʼять, провайдери, ключі, моделі та маршрутизація. Амплуа надягаються поверх цього стану." data-bi-en="This is where SYNTHES itself is managed: character, approved patterns, memory, providers, keys, models and routing. Personas are worn on top of this state.">Тут керується сам SYNTHES: характер, затверджені патерни, памʼять, провайдери, ключі, моделі та маршрутизація. Амплуа надягаються поверх цього стану.</div>
+  <div id="subject-body"></div>
+</div>
+
+<!-- TAB: РОЛИ -->
+<div id="tab-roles" class="panel" style="padding:22px" data-page="sintez" data-view="roles" hidden="hidden">
+  <div class="c tl"></div><div class="c tr"></div><div class="c bl"></div><div class="c br"></div>
+  <div class="sec-ttl" data-bi-uk="АМПЛУА — ОДИН SYNTHES" data-bi-en="PERSONAS — ONE SYNTHES">АМПЛУА — ОДИН SYNTHES</div>
+  <div style="font-size:12px;line-height:1.75;color:rgba(255,255,255,.45);margin-bottom:15px" data-bi-uk="Амплуа — спеціальність одного SYNTHES. Що робити — в «Інструкціях», на яких моделях — у SYNTHES CORE · Моделі." data-bi-en="A persona is a specialty of one SYNTHES. What it does lives in Instructions; which models run it lives in SYNTHES CORE · Models.">
+    Амплуа — специальность одного SYNTHES. Что делать — во вкладке «Инструкции»,
+    на каких моделях — в SYNTHES CORE · Моделі. Память, ID и рейтинг общие.
+  </div>
+  <div class="roles" id="roles-list"></div>
+</div>
+
+<!-- TAB: ІНСТРУКЦІЇ (CORE 2.3) — промпт + навички + інструменти амплуа -->
+<div id="view-instructions" class="panel" style="padding:22px" data-page="sintez" data-view="instructions" hidden="hidden">
+  <div class="c tl"></div><div class="c tr"></div><div class="c bl"></div><div class="c br"></div>
+  <div class="sec-ttl" data-bi-uk="ІНСТРУКЦІЇ — ЩО РОБИТЬ АМПЛУА" data-bi-en="INSTRUCTIONS — WHAT A PERSONA DOES">ІНСТРУКЦІЇ — ЩО РОБИТЬ АМПЛУА</div>
+  <div style="font-size:12px;line-height:1.75;color:rgba(255,255,255,.45)" data-bi-uk="Інструкція — промпт, навички та інструменти. Моделі й провайдери налаштовуються в Амплуа." data-bi-en="An instruction is the prompt, skills and tools. Models and providers are set in Personas.">Інструкція — промпт, навички та інструменти. Моделі й провайдери налаштовуються в Амплуа.</div>
+</div>
+
+<!-- TAB: ЖУРНАЛ -->
+<div id="tab-journal" class="panel" style="padding:22px" data-page="home" data-view="journal" hidden="hidden">
+  <div class="c tl"></div><div class="c tr"></div><div class="c bl"></div><div class="c br"></div>
+  <div class="sec-ttl" data-bi-uk="ЖУРНАЛ АСИСТЕНТА" data-bi-en="ASSISTANT JOURNAL">ЖУРНАЛ АСИСТЕНТА</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
+    <div class="field"><label class="lbl" data-bi-uk="ВИТРАТИ ЗА ДЕНЬ" data-bi-en="DAILY EXPENSE">ВИТРАТИ ЗА ДЕНЬ</label><input class="inp" id="j-money" placeholder="0 грн"></div>
+    <div class="field"><label class="lbl">KPI, %</label><input class="inp" id="j-kpi" placeholder="+25"></div>
+  </div>
+  <div class="field"><label class="lbl" data-bi-uk="ЗАДАЧА ДНЯ" data-bi-en="DAILY TASK">ЗАДАЧА ДНЯ</label><input class="inp" id="j-task" placeholder="что решали"></div>
+  <button class="btn sm" style="margin-top:9px" onclick="SX_JOURNAL.add()" data-bi-uk="ЗБЕРЕГТИ ЗАПИС" data-bi-en="SAVE ENTRY">ЗБЕРЕГТИ ЗАПИС</button>
+  <div style="margin-top:16px" id="journal-list"></div>
+</div>
+
+<!-- TAB: DREAMLAYER -->
+<div id="tab-dream" class="panel" style="padding:22px" data-page="sintez" data-view="development" hidden="hidden">
+  <div class="c tl"></div><div class="c tr"></div><div class="c bl"></div><div class="c br"></div>
+  <div class="sec-ttl" data-bi-uk="DREAMLAYER — АНАЛІЗ ДІАЛОГУ" data-bi-en="DREAMLAYER — DIALOGUE REVIEW">DREAMLAYER — АНАЛІЗ ДІАЛОГУ</div>
+  <div style="font-size:12px;line-height:1.75;color:rgba(255,255,255,.45);margin-bottom:13px" data-bi-uk="Аналізує останні повідомлення й додає підсумок до пам’яті та журналу. Використовує поточний маршрут моделей. Автоматичний режим — кожні 15 хвилин, поки сторінка відкрита." data-bi-en="Reviews recent messages and adds a summary to memory and journal. Uses the current model route. Automatic mode runs every 15 minutes while this page is open.">
+    Слой перечитывает недавние диалоги на самой дешёвой доступной модели и складывает выводы в журнал.
+    Работает только по кнопке или по простою, с ограничением контекста — чтобы не жечь бюджет.
+  </div>
+  <div class="dream-s" style="margin-bottom:13px"><span class="dot-l"></span><span id="dream-state">ОЖИДАНИЕ</span></div>
+  <div class="field">
+    <label class="lbl" data-bi-uk="МОДЕЛЬ АНАЛІЗУ" data-bi-en="REVIEW MODEL">МОДЕЛЬ АНАЛІЗУ</label>
+    <select class="inp" id="dream-model" disabled title="Uses current model route; selection is informational"></select>
+  </div>
+  <div style="display:flex;gap:8px;margin-top:10px;align-items:center">
+    <button class="btn sm" onclick="SX_DREAM.run()" data-bi-uk="ЗАПУСТИТИ АНАЛІЗ" data-bi-en="RUN REVIEW">ЗАПУСТИТИ АНАЛІЗ</button>
+    <label style="font-family:var(--mono);font-size:10px;color:rgba(255,255,255,.45);display:flex;align-items:center;gap:6px">
+      <input type="checkbox" id="dream-auto" onchange="SX_DREAM.toggleAuto(this.checked)"><span data-bi-uk="кожні 15 хвилин" data-bi-en="every 15 minutes">кожні 15 хвилин</span></label>
+  </div>
+  <div style="margin-top:16px" id="dream-out"></div>
+</div>
+
+<!-- TAB: НАСТРОЙКИ -->
+<div id="tab-settings" class="panel" style="padding:22px" data-page="system" data-view="models" hidden="hidden">
+  <div class="c tl"></div><div class="c tr"></div><div class="c bl"></div><div class="c br"></div>
+  <div class="sec-ttl" data-bi-uk="ПРОВАЙДЕРИ ТА МОДЕЛІ" data-bi-en="PROVIDERS AND MODELS">ПРОВАЙДЕРИ ТА МОДЕЛІ</div>
+  <div style="font-size:12px;line-height:1.75;color:rgba(255,255,255,.45);margin-bottom:14px" data-i18n="modelsHint">
+    Включите провайдера и вставьте ключ. Порядок задаёт цепочку отказоустойчивости:
+    основной → резервные. Ключи хранятся только в этом браузере.
+  </div>
+  <div id="prov-list"></div>
+
+  <div class="sec-ttl" style="margin-top:22px" data-bi-uk="ЦІНИ ТОКЕНІВ · $ ЗА 1M" data-bi-en="TOKEN PRICES · $ PER 1M">ЦІНИ ТОКЕНІВ · $ ЗА 1M</div>
+  <div class="warn-sec" style="margin-bottom:11px">
+    ASSUMPTION: таблица заполнена ориентировочными значениями и не сверена с прайсами провайдеров.
+    Перед опорой на расчёт стоимости сверьте цифры и поправьте их здесь.
+  </div>
+  <div id="tariff-list"></div>
+</div>
+
+<div class="panel" data-page="system" data-view="voice" id="view-voice" hidden="hidden" style="padding:22px">
+  <div class="sec-ttl" data-bi-uk="ГОЛОС І АВАТАР" data-bi-en="VOICE &amp; AVATAR">ГОЛОС І АВАТАР</div>
+  <p class="hint" data-bi-uk="Налаштування зберігаються у цьому браузері та діють одразу. Мікрофон залишився в діалозі — тут лише параметри." data-bi-en="Settings are stored in this browser and apply instantly. The microphone stays in the dialogue — this page holds parameters only."></p>
+  <div id="sxv-settings-host"></div>
+  <div class="panel sxv" style="margin-top:16px">
+    <div class="c tl"></div><div class="c tr"></div><div class="c bl"></div><div class="c br"></div>
+    <div class="sec-ttl">МИМИКА АВАТАРА</div>
+    <p class="sxv-cfg-lead">Управляет только отображением сферы SYNTHES. На маршрутизацию, модель и ответы не влияет.</p>
+    <div class="face-grid">
+      <label class="face-row"><input type="checkbox" id="face-mimic" onchange="SXFace.set('mimic',this.checked)"><span><b>Мимика включена</b><i>Главный выключатель. Снят — сфера остаётся статичной при любых событиях.</i></span></label>
+      <label class="face-row"><input type="checkbox" id="face-mouth" onchange="SXFace.set('mouth',this.checked)"><span><b>Рот во время озвучки</b><i>Анимация рта, пока SYNTHES говорит через TTS.</i></span></label>
+      <label class="face-row"><input type="checkbox" id="face-blink" onchange="SXFace.set('blink',this.checked)"><span><b>Моргание глаз</b><i>Периодическое моргание в режиме ожидания и прослушивания.</i></span></label>
+      <label class="face-row"><input type="checkbox" id="face-react" onchange="SXFace.set('react',this.checked)"><span><b>Реакция на состояния рантайма</b><i>Смена выражения по событиям: thinking / listening / speaking / success / error.</i></span></label>
+    </div>
+    <label class="face-range"><span>Яркость и насыщенность</span>
+      <input type="range" class="sxv-rng" id="face-glow" min="0.3" max="1.6" step="0.05" oninput="SXFace.set('glow',+this.value)">
+      <b id="face-glow-v">1.00</b>
+    </label>
+    <div class="face-preview">
+      <span class="face-preview-lb">ПРОВЕРКА:</span>
+      <button type="button" class="btn sm" onclick="SXFace.demo('thinking')">thinking</button>
+      <button type="button" class="btn sm" onclick="SXFace.demo('listening')">listening</button>
+      <button type="button" class="btn sm" onclick="SXFace.demo('speaking')">speaking</button>
+      <button type="button" class="btn sm" onclick="SXFace.demo('success')">success</button>
+      <button type="button" class="btn sm" onclick="SXFace.demo('error')">error</button>
+      <button type="button" class="btn sm danger" onclick="SXFace.reset()">СБРОС</button>
+    </div>
+    <p class="sxv-cfg-lead" id="face-demo-note" style="min-height:16px"></p>
+  </div>
+</div>
+<div class="panel" data-page="system" data-view="access" id="view-access" hidden="hidden" style="padding:22px"><div class="sec-ttl" data-i18n="access"></div><p class="hint" data-i18n="deviceHint"></p><p class="hint" data-i18n="gestureHint"></p><div style="margin-top:14px" class="gate" id="dev-gate">
+        <div style="font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--y);margin-bottom:8px">
+          ИДЕНТИФИКАЦИЯ РАЗРАБОТЧИКА · <span id="gate-state">НЕ ПОДТВЕРЖДЕНА</span>
+        </div>
+        <div id="gate-q" style="font-size:12px;color:rgba(255,255,255,.6);margin-bottom:8px">—</div>
+        <div style="display:flex;gap:8px">
+          <input class="inp" id="gate-a" placeholder="ответ" style="flex:1">
+          <button class="btn sm" onclick="SX_AUTH.verify()" data-bi-uk="ПЕРЕВІРИТИ" data-bi-en="CHECK">ПЕРЕВІРИТИ</button>
+          <button class="btn sm danger" onclick="SX_AUTH.reset()" data-bi-uk="СКИНУТИ" data-bi-en="RESET">СКИНУТИ</button>
+        </div>
+        <div class="warn-sec" style="margin-top:10px">
+          PILOT · SECURITY LIMITATION: проверка выполняется в браузере (SHA-256 в localStorage).
+          Это не серверная аутентификация. Ответы никогда не попадают в системный промпт и не уходят провайдеру.
+          Путь миграции: перенос проверки в Supabase RLS + серверная сессия.
+        </div>
+      </div>
+      <div class="gate" id="sxgate-card" style="margin-top:14px"><div id="sxgate-host"></div></div>
+    </div><div class="panel" data-page="core" data-view="dictionary" id="view-dictionary" hidden="hidden" style="padding:22px"><div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px"><div class="sec-ttl" data-i18n="dictionary"></div><div class="sx-tab-actions"><button type="button" class="sx-tab-act" onclick="sxDictStar()" title="Сохранить результат"><span class="sx-ta-icon">★</span></button><button type="button" class="sx-tab-act" onclick="sxDictSave()" title="В Save"><span class="sx-ta-icon">♥</span></button><button type="button" class="sx-tab-act" onclick="sxDictShare()" title="Поделиться"><span class="sx-ta-icon">⎙</span></button></div></div><input class="inp" id="dictionary-search" data-ph="searchTerms" aria-label="dictionary-search"><div id="dictionary-results"></div><hr style="border:0;border-top:1px solid #30233f;margin:22px 0"><p class="hint" data-i18n="codeHint"></p><div class="toolbar"><select class="inp" id="code-mode" aria-label="Dictionary mode"><option value="explain" data-bi-uk="Пояснити" data-bi-en="Explain"></option><option value="error" data-bi-uk="Розібрати помилку" data-bi-en="Explain an error"></option><option value="translate" data-bi-uk="Перекласти код" data-bi-en="Translate code"></option></select><input class="inp" id="code-target" data-ph="targetLanguage" aria-label="code-target"></div><textarea class="inp" rows="5" id="code-input" data-ph="codePlaceholder" aria-label="Code or term"></textarea><div class="toolbar"><button type="button" class="btn" onclick="SXCanon.explain()" data-i18n="explain"></button></div></div><section class="panel" data-page="core" data-view="save" id="view-save" hidden style="padding:22px"><div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px"><div class="sec-ttl">♥ Save</div><div class="sx-tab-actions"><button type="button" class="sx-tab-act" onclick="sxSaveStarAll()" title="Пометить все"><span class="sx-ta-icon">★</span> ALL</button><button type="button" class="sx-tab-act" onclick="SX_SAVE.exportData()" title="Поделиться / Экспорт"><span class="sx-ta-icon">⎙</span> EXPORT</button></div></div><p class="hint" data-bi-uk="Збережені відповіді SYNTHES у цьому браузері. Сердечко зберігає копію, незалежну від історії; це не оцінка точності. Для перенесення на інший пристрій експортуй Save." data-bi-en="Saved SYNTHES replies in this browser. The heart keeps a copy independent of chat history; it is not a quality rating. Export Save to transfer your collection."></p><div class="toolbar"><input class="inp" id="save-search" type="search" aria-label="Search saved replies" data-ph="search" oninput="SX_SAVE.render()"><button type="button" class="btn" onclick="SX_SAVE.exportData()" data-bi-uk="ЕКСПОРТ SAVE" data-bi-en="EXPORT SAVE"></button><button type="button" class="btn" onclick="document.getElementById('save-import').click()" data-bi-uk="ІМПОРТ SAVE" data-bi-en="IMPORT SAVE"></button><input type="file" hidden id="save-import" accept=".json,application/json" onchange="SX_SAVE.importFile(this)"></div><p id="save-status" role="status" aria-live="polite" class="hint"></p><div id="save-results" class="stack"></div></section><div class="panel" data-page="system" data-view="history" id="view-history" hidden="hidden" style="padding:22px"><div class="sec-ttl" data-i18n="history"></div><p class="hint" data-i18n="historyHint"></p><div class="toolbar"><input class="inp" id="history-search" data-ph="search" aria-label="history-search"><button type="button" class="btn" data-go="core:chat" data-i18n="continueChat"></button></div><div id="history-results" class="stack"></div></div><div class="panel" data-page="sintez" data-view="memory" id="view-memory" hidden="hidden" style="padding:22px"><div class="sec-ttl" data-i18n="memory"></div><p class="hint" data-i18n="memoryHint"></p><div class="toolbar"><input class="inp" id="memory-input" data-ph="factPlaceholder" aria-label="memory-input"><button type="button" class="btn" onclick="SXCanon.addFact()" data-i18n="add"></button></div><div id="memory-results" class="stack"></div></div><div class="panel" data-page="space" data-view="projects" id="view-projects" hidden="hidden" style="padding:22px"><div class="sec-ttl" data-i18n="projects"></div><p class="hint" data-i18n="projectHint"></p><div class="toolbar"><input class="inp" id="project-input" data-ph="projectPlaceholder" aria-label="project-input"><button type="button" class="btn" onclick="SXCanon.addProject()" data-i18n="add"></button></div><div id="projects-list" class="canon-grid"></div></div><div class="panel" data-page="space" data-view="tasks" id="view-tasks" hidden="hidden" style="padding:22px"><div class="sec-ttl" data-i18n="tasks"></div><p class="hint" data-i18n="tasksHint"></p><div class="toolbar"><input class="inp" id="task-input" data-ph="taskPlaceholder" aria-label="task-input"><button type="button" class="btn" onclick="SXCanon.addTask()" data-i18n="add"></button></div><div id="tasks-list" class="stack"></div></div><div class="panel" data-page="space" data-view="tools" id="view-tools" hidden="hidden" style="padding:22px"><div class="sec-ttl" data-i18n="tools"></div><p class="hint" data-i18n="toolsHint"></p><div id="tools-list" class="canon-grid"></div></div><div class="panel" data-page="space" data-view="skills" id="view-skills" hidden="hidden" style="padding:22px"><div class="sec-ttl" data-i18n="skills"></div><p class="hint" data-i18n="skillsHint"></p><p class="hint"><span data-i18n="roleLabel"></span>: <b id="skill-role"></b></p><button type="button" class="btn" data-go="sintez:roles" data-i18n="roles"></button><div id="skills-list" class="stack" style="margin-top:16px"></div></div><div class="panel" data-page="space" data-view="lab" id="view-lab" hidden="hidden" style="padding:22px"><div class="sec-ttl" data-i18n="lab"></div><p class="hint" data-i18n="labHint"></p><button type="button" class="btn" onclick="SXCanon.prepare(SXCanon.bi('Допоможи сформулювати дослідження: мета, гіпотеза, план експерименту, джерела доказів, бюджет, критерій перевірки та невизначеність. Не вигадуй результати.','Help define a research run: goal, hypothesis, experiment plan, evidence sources, budget, verification criteria and uncertainty. Do not invent results.'))" data-i18n="research"></button></div><div class="panel" data-page="system" data-view="connections" id="view-connections" hidden="hidden" style="padding:22px"><div class="sec-ttl" data-i18n="connections"></div><p class="hint" data-i18n="connectionsHint"></p><div class="canon-grid"><article class="canon-card"><h3>Supabase</h3><span class="tag" data-i18n="planned"></span><p data-bi-uk="Канонічна пам’ять, сесії та синхронізація. Клієнт ще не підключений." data-bi-en="Canonical memory, sessions and sync. Client not connected yet."></p></article><article class="canon-card"><h3>Telegram</h3><span class="tag" data-i18n="planned"></span><p data-bi-uk="Три боти, команди та продовження діалогу. Конфігурація ботів не переносилась: її немає у файлі." data-bi-en="Three bots, commands and dialogue continuity. Bot configuration is not present in the file."></p></article><article class="canon-card"><h3>Gateway / Worker</h3><span class="tag" data-i18n="planned"></span><p data-bi-uk="У базі збережено механізм проксі. Адресу та доступність сервера треба налаштувати окремо." data-bi-en="The baseline proxy mechanism is preserved. Server address and availability require setup."></p></article><article class="canon-card"><h3>Session / Resume</h3><span class="tag" data-i18n="planned"></span><p data-bi-uk="Спільна історія між пристроями потребує серверної сесії." data-bi-en="Shared history across devices requires a server session."></p></article></div></div><div class="panel" data-page="system" data-view="devices" id="view-devices" hidden="hidden" style="padding:22px"><div class="sec-ttl" data-i18n="devices"></div><p class="hint" data-i18n="deviceHint"></p><div class="canon-grid"><div><label class="lbl" for="camera-source" data-i18n="cameraSource"></label><select class="inp" id="camera-source"><option value="user" data-i18n="front"></option><option value="environment" data-i18n="back"></option></select></div><div><label class="lbl" for="mic-source" data-i18n="micSource"></label><select class="inp" id="mic-source"><option value="" data-i18n="defaultMic"></option></select></div></div><div class="toolbar"><button type="button" class="btn" onclick="SXCanon.enumerate()" data-i18n="refreshDevices"></button><button type="button" class="btn" data-go="home:lobby" data-i18n="lobby"></button></div><div id="detected-devices" class="device-details" style="white-space:pre-wrap"></div><p class="hint" data-i18n="sensorsHint"></p><p class="hint" data-i18n="pairingHint"></p><div id="device-cards" class="canon-grid"></div></div><div class="panel" data-page="system" data-view="diagnostics" id="view-diagnostics" hidden="hidden" style="padding:22px"><div class="sec-ttl" data-i18n="diagnosis"></div><p class="hint" data-bi-uk="Тема інтерфейсу — чотири кольорові схеми. Емблема у шапці перемикає їх по колу." data-bi-en="Interface theme — four colour schemes. The header emblem cycles through them."></p><div class="sx-theme-row" id="sx-theme-row"></div><div id="diagnostics-list" class="stack"></div><div class="toolbar"><button type="button" class="btn" onclick="SXCanon.exportData()" data-i18n="export"></button></div><p class="hint" data-i18n="storageHint"></p><div class="panel" style="padding:15px">
+    <div class="c tl"></div><div class="c tr"></div><div class="c bl"></div><div class="c br"></div>
+    <div class="sec-ttl" data-bi-uk="СТАН" data-bi-en="STATUS">СТАН</div>
+    <div class="hrow"><span class="hlbl">ID</span><span class="hval g" id="hud-id">—</span></div>
+    <div class="hrow"><span class="hlbl" data-bi-uk="ЧАС РОБОТИ" data-bi-en="TIME ACTIVE">ЧАС РОБОТИ</span><span class="hval g" id="hud-timer">—</span></div>
+    <div class="hrow"><span class="hlbl" data-bi-uk="ТОКЕНИ" data-bi-en="TOKENS">ТОКЕНИ</span><span class="hval g" id="hud-tok">0</span></div>
+    <div class="hrow"><span class="hlbl" data-bi-uk="РЕЙТИНГ" data-bi-en="RATING">РЕЙТИНГ</span><span class="hval g" id="hud-rate">0%</span></div>
+    <div class="hrow"><span class="hlbl" data-bi-uk="ПРОВАЙДЕР" data-bi-en="PROVIDER">ПРОВАЙДЕР</span><span class="hval g" id="hud-prov">—</span></div>
+  </div>
+</div><div class="panel" data-page="home" data-view="day" id="view-day" hidden="hidden" style="padding:22px"><div class="sec-ttl" data-i18n="day"></div><p class="hint" data-i18n="tasksHint"></p><div id="day-tasks" class="stack"></div><div class="toolbar"><button type="button" class="btn" data-go="space:tasks" data-i18n="newTask"></button></div></div><div class="panel" data-page="home" data-view="finance" id="view-finance" hidden="hidden" style="padding:22px"><div class="sec-ttl" data-i18n="finance"></div><p class="hint" data-i18n="financeHint"></p><div class="canon-card"><span data-i18n="balance"></span><h2 id="ledger-balance" style="margin-top:8px"></h2></div><div class="toolbar"><select class="inp" id="ledger-kind" aria-label="Transaction kind"><option value="expense" data-i18n="expense"></option><option value="income" data-i18n="income"></option></select><input class="inp" id="ledger-amount" inputmode="decimal" data-ph="amount" aria-label="Amount in UAH"></div><input class="inp" id="ledger-note" data-ph="note" aria-label="ledger-note"><div class="toolbar"><button type="button" class="btn" onclick="SXCanon.addLedger()" data-i18n="add"></button></div><div id="ledger-list" class="stack"></div></div></section>
+</div><!-- /layout -->
+</div><!-- /app -->
+
+<footer>
+  <span>Unvirtuall · Sintes Core 0.1.0</span>
+  <span><span data-bi-uk="Розробник:" data-bi-en="Developer:">Розробник:</span> Андрій Іванович Яківець</span>
+  <span><span data-bi-uk="АМПЛУА:" data-bi-en="PERSONA:">АМПЛУА:</span><span id="f-agent">SYNTHES</span></span>
+  <span>РЕЙТИНГ: <span id="f-sync">0%</span></span>
+</footer>
+
+
+<script src="modules/007-sx-qr-kompaktnyi-qr-koder.js"></script>
+
+<script src="modules/008-synthes-one-iadro.js"></script>
+
+<script src="modules/009-katalogi-modelei-svereny-s-dokumentatsie.js"></script>
+
+<script id="sintez-voice-media-v230" src="modules/010-sintez-voice-media-v230.js"></script>
+<nav id="nav" class="canon-dock" aria-label="Main navigation"><button type="button" data-page="core"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4zM8 10l2 2-2 2M13 14h3"></path></svg><span data-i18n="core"></span></button><button type="button" data-page="sintez"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><ellipse cx="12" cy="12" rx="10" ry="7" transform="rotate(-35 12 12)"></ellipse></svg><span data-i18n="sintez"></span></button><button type="button" data-page="space"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"></rect><rect x="14" y="3" width="7" height="7" rx="2"></rect><rect x="3" y="14" width="7" height="7" rx="2"></rect><path d="M14 17h7M17.5 14v7"></path></svg><span data-i18n="space"></span></button><button type="button" data-page="system"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path><circle cx="8" cy="6" r="2"></circle><circle cx="16" cy="12" r="2"></circle><circle cx="10" cy="18" r="2"></circle></svg><span data-i18n="system"></span></button><button type="button" data-page="home"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-7 9 7M5 9v12h5v-7h4v7h5V9"></path></svg><span data-i18n="home"></span></button></nav><div id="sensor-global" class="sensor-global" hidden="hidden"><span id="sensor-global-text"></span><button onclick="SXCanon.stopAll()" data-i18n="stop"></button></div><div id="canon-toast" class="canon-toast" role="status" hidden="hidden"></div><div id="voice-modal" class="voice-modal" hidden="hidden" role="dialog" aria-label="Голосовой ввод"><div class="voice-modal-inner"><button type="button" class="voice-modal-close" onclick="closeVoiceModal()" aria-label="Закрыть">×</button><div id="voice-modal-slot" class="voice-modal-slot"></div><div class="voice-modal-hint">Говори, а когда договоришь — нажми на микрофон ещё раз</div></div></div><script id="canon-runtime" src="modules/011-canon-runtime.js"></script><script id="sintez-next-12" src="modules/012-sintez-next-12.js"></script>
+<script id="sx-outcomes-v1" src="modules/013-sx-outcomes-v1.js"></script>
+<script id="synthes-intro-200" src="modules/014-synthes-intro-200.js"></script>
+<script id="synthes-mem7-200" src="modules/015-synthes-mem7-200.js"></script>
+<script id="sx-mem-bridge" src="modules/016-sx-mem-bridge.js"></script>
+<script id="synthes-hub-200" src="modules/017-synthes-hub-200.js"></script>
+<script id="synthes-sbsync-100" src="modules/018-synthes-sbsync-100.js"></script>
+<script id="synthes-a11y-100" src="modules/019-synthes-a11y-100.js"></script>
+<script id="synthes-gateway-100" src="modules/020-synthes-gateway-100.js"></script>
+<script id="synthes-one-200" src="modules/021-synthes-one-200.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script id="synthes-account-v1" src="modules/022-synthes-account-v1.js"></script>
+
+<script id="contour-23-runtime" src="modules/023-contour-23-runtime.js"></script>
+
+<script id="sx-canonical-registries" src="modules/024-sx-canonical-registries.js"></script>
+
+<script id="sx-skill-resolution" src="modules/025-sx-skill-resolution.js"></script>
+
+<script id="sx-task-contract" src="modules/026-sx-task-contract.js"></script>
+
+<script id="sx-route-and-bus" src="modules/027-sx-route-and-bus.js"></script>
+
+<script id="sx-runtime-events" src="modules/028-sx-runtime-events.js"></script>
+
+<script id="sxcontract-v1" src="modules/029-sxcontract-v1.js"></script>
+
+
+<script id="sx-mcp-runtime-core-phase2a" src="modules/030-sx-mcp-runtime-core-phase2a.js"></script>
+
+
+<script id="sx-dock-routes-i1" src="modules/031-sx-dock-routes-i1.js"></script>
+
+<script id="sx-core-trace-i4" src="modules/032-sx-core-trace-i4.js"></script>
+
+<script id="sx-lab-contract-i5" src="modules/033-sx-lab-contract-i5.js"></script>
+
+<script id="sx-sphere-self-i2" src="modules/034-sx-sphere-self-i2.js"></script>
+
+<script id="sx-bar-camera-i3" src="modules/035-sx-bar-camera-i3.js"></script>
+
+<script id="sxv-face-settings" src="modules/036-sxv-face-settings.js"></script>
+
+<script id="sx-boot-guard-25" src="modules/037-sx-boot-guard-25.js"></script>
+
+<script id="sx-wear" src="modules/038-sx-wear.js"></script>
+
+
+<script id="sx-wordmark-i7" src="modules/039-sx-wordmark-i7.js"></script>
+
+<script id="sx-dialog-surface-i6" src="modules/040-sx-dialog-surface-i6.js"></script>
+
+<script id="sx-orb-i8" src="modules/041-sx-orb-i8.js"></script>
+
+<!-- SYNTHES reactive cosmic avatar C: visual-only, no router changes -->
+<link rel="stylesheet" href="styles/042-sx-cosmic-style.css" id="sx-cosmic-style" data-sx-inline>
+<script id="sx-cosmic-reactive" src="modules/043-sx-cosmic-reactive.js"></script>
+
+<!-- C: event-driven avatar activity; UI only, no network or router mutation -->
+<link rel="stylesheet" href="styles/044-sx-cosmic-activity-style.css" id="sx-cosmic-activity-style" data-sx-inline>
+<script id="sx-cosmic-activity" src="modules/045-sx-cosmic-activity.js"></script>
+
+<!-- B + C: energy motion and opt-in microphone amplitude -->
+<link rel="stylesheet" href="styles/046-sx-energy-voice-css.css" id="sx-energy-voice-css" data-sx-inline>
+<script id="sx-energy-voice-js" src="modules/047-sx-energy-voice-js.js"></script>
+<link rel="stylesheet" href="styles/048-sx26-admin-style.css" id="sx26-admin-style" data-sx-inline>
+<script id="synthes-system-admin-v260" src="modules/049-synthes-system-admin-v260.js"></script>
+
+
+<link rel="stylesheet" href="styles/050-sx261-keykeeper-style.css" id="sx261-keykeeper-style" data-sx-inline>
+<script id="synthes-keykeeper-v261" src="modules/051-synthes-keykeeper-v261.js"></script>
+
+<script id="sx-a3-bridge" src="modules/052-sx-a3-bridge.js"></script>
+
+<script id="sx-core-law" src="modules/053-sx-core-law.js"></script>
+
+<!-- ═══ VIRTUAL LAB · SYNTHES CORE 1 · EDGE SKIN + FX + TRIAD (на базе 2.6.4) ═══ -->
+<link rel="stylesheet" href="styles/054-sxl-skin.css" id="sxl-skin" data-sx-inline>
+<div id="sxfx-ov" aria-hidden="true"><i class="a"></i><i class="g"></i><i class="s"></i><i class="v"></i></div>
+<script id="sxl-fx" src="modules/055-sxl-fx.js"></script>
+
+<script id="sx-avatar-life" src="modules/056-sx-avatar-life.js"></script>
+
+<script id="sx-amplua-engine" src="modules/057-sx-amplua-engine.js"></script>
+<script id="sx-k3-command" src="modules/058-sx-k3-command.js"></script>
+<script id="sxl-vlab-engine" src="modules/059-sxl-vlab-engine.js"></script>
+<script id="sxl-orch" src="modules/060-sxl-orch.js"></script>
+<!-- ═══ SXMCPX · MCP-панель + реальный провайдер Telegram + прямые вызовы без LLM ═══ -->
+<link rel="stylesheet" href="styles/061-sxmcpx-css.css" id="sxmcpx-css" data-sx-inline>
+<script id="sxmcpx" src="modules/062-sxmcpx.js"></script>
+<script id="sxl-evo" src="modules/063-sxl-evo.js"></script>
+<script id="sxl-echolab" src="modules/064-sxl-echolab.js"></script>
+<link rel="stylesheet" href="styles/065-styles.css" data-sx-inline>
+<script src="modules/066-synthes-governance-core-v1.js"></script>
+<!-- ═══ SXSHELL v2 · интерфейс по макету: аватар сверху, диалог стартовый, док из 5 разделов ═══
+     Включается классом html.sx2 (по умолчанию). Откат: меню ☰ → «Класичний інтерфейс» или SXSHELL.set(false).
+     Ничего не удаляет из разметки: прячет старые узлы и переносит живой аватар (#av-sphere со всей мимикой) в шапку. -->
+<link rel="stylesheet" href="styles/067-sx2-css.css" id="sx2-css" data-sx-inline>
+
+<script id="sx2-js" src="modules/068-sx2-js.js"></script>
+<!-- ═══ SXSHELL · стиль страниц Настроек (по макету «Инструменты MCP»): мягкие карточки, переключатели, читаемый шрифт ═══
+     Действует при html.sx2.sx2-soft: «Налаштування», «Памʼять» (Простір) и «Журнал» (Мій день · Журнал · Фінанси). Логику и разметку не меняет. -->
+<link rel="stylesheet" href="styles/069-sx2-set.css" id="sx2-set" data-sx-inline>
+<!-- ═══ SXSHELL · стиль разделов «Памʼять» (Простір) и «Журнал» (Мій день · Журнал · Фінанси) ═══
+     Общая база — правила mod_set.html (html.sx2.sx2-soft). Здесь (только html.sx2-mem / html.sx2-jour) — виджеты этих страниц: MEM7, nx (проекты, задачи,
+     журнал, финансы), Save, Словник, DreamLayer. Логику и разметку не меняет; JS ниже только приводит
+     надписи, набранные ЗАГЛАВНЫМИ, к обычному регистру (аббревиатуры остаются). Откат: удалить этот блок. -->
+<link rel="stylesheet" href="styles/070-sx2-mem.css" id="sx2-mem" data-sx-inline>
+<script id="sx2-case" src="modules/071-sx2-case.js"></script>
+
+<script id="sx-amplua-instr-23" src="modules/072-sx-amplua-instr-23.js"></script>
+<script id="sx-choose-24" src="modules/073-sx-choose-24.js"></script>
+<script id="sx-core-compute-24" src="modules/074-sx-core-compute-24.js"></script>
+<script id="sx-core-subject" src="modules/075-sx-core-subject.js"></script>
+
+<script id="sx-dreamlayer-2" src="modules/076-sx-dreamlayer-2.js"></script>
+
+<script id="sx-embeddings" src="modules/077-sx-embeddings.js"></script>
+
+
+<script id="sx-sb-workflow-1" src="modules/078-sx-sb-workflow-1.js"></script>
+
+<script src="modules/079-synthes-core-1-sxcoreprompt-v1.js"></script>
+
+<script src="modules/080-synthes-core-sxplug-v1-0.js"></script>
+
+<script id="synthes-memory-inspector-100" src="modules/081-synthes-memory-inspector-100.js"></script>
+
+
+<link rel="stylesheet" href="styles/082-synthes-memory-consolidation-css.css" id="synthes-memory-consolidation-css" data-sx-inline>
+
+
+<script id="synthes-memory-consolidation-100" src="modules/083-synthes-memory-consolidation-100.js"></script>
+
+<link rel="stylesheet" href="styles/084-sx-style-layer-css.css" id="sx-style-layer-css" data-sx-inline>
+<script id="sx-style-layer" src="modules/085-sx-style-layer.js"></script>
+
+<script id="sx-core-modules" src="modules/086-sx-core-modules.js"></script>
+<script id="sx-core-prism" src="modules/087-sx-core-prism.js"></script>
+<script id="sx-core-physis" src="modules/088-sx-core-physis.js"></script>
+
+<link rel="stylesheet" href="styles/089-sx-core-css.css" id="sx-core-css" data-sx-inline>
+
+<link rel="stylesheet" href="styles/090-sx-debug-002.css" id="sx-debug-002" data-sx-inline>
+<link rel="stylesheet" href="styles/091-sx-006-css.css" id="sx-006-css" data-sx-inline>
+<script src="modules/092-synthes-sxgate-1-0-0.js"></script>
+<script id="sx-seka-arena" src="modules/093-sx-seka-arena.js"></script>
+<script id="sx-sound-sai" src="modules/094-sx-sound-sai.js"></script>
+<script id="sx-senses" src="modules/095-sx-senses.js"></script>
+<script id="sx-keep-sec" src="modules/096-sx-keep-sec.js"></script>
+</body>
+</html>

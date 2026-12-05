@@ -1,0 +1,98 @@
+
+/* ── общее для обеих страниц ── */
+html.sx2:is(.sx2-mem,.sx2-jour) .empty-state,html.sx2:is(.sx2-mem,.sx2-jour) .m7-empty{font:400 14.5px/1.6 'Exo 2',var(--body,sans-serif)!important;color:var(--sx2-mut)!important;padding:22px 10px!important;text-align:center}
+html.sx2:is(.sx2-mem,.sx2-jour) .panel hr{border:0!important;border-top:1px solid var(--sx2-line)!important;margin:18px 0!important}
+html.sx2:is(.sx2-mem,.sx2-jour) .toolbar{gap:10px!important;margin:14px 0!important}
+html.sx2:is(.sx2-mem,.sx2-jour) .field{margin-bottom:12px}
+html.sx2:is(.sx2-mem,.sx2-jour) input[type=date],html.sx2:is(.sx2-mem,.sx2-jour) input[type=time]{color-scheme:dark}
+html.sx2:is(.sx2-mem,.sx2-jour) input[type=file]{padding:9px 10px!important;min-height:52px;font:400 14px 'Exo 2',sans-serif!important;color:var(--sx2-mut)!important}
+html.sx2:is(.sx2-mem,.sx2-jour) input[type=file]::file-selector-button{font:600 14px/1 'Exo 2',sans-serif;border-radius:12px;padding:10px 14px;margin-right:12px;background:#1a2238;border:1px solid #2f3a5c;color:var(--sx2-txt);cursor:pointer}
+html.sx2:is(.sx2-mem,.sx2-jour) .history-item{font:400 15px/1.6 'Exo 2',sans-serif!important;color:var(--sx2-txt)!important;margin-bottom:10px}
+
+/* ── MEM7: семь слоёв ── */
+html.sx2:is(.sx2-mem,.sx2-jour) .m7{margin-top:22px!important;padding-top:18px;border-top:1px solid var(--sx2-line);font-family:'Exo 2',var(--body,sans-serif)!important}
+html.sx2:is(.sx2-mem,.sx2-jour) .m7::before{content:'MEM7';display:block;font:800 19px/1.2 'Exo 2',sans-serif;letter-spacing:.3px;color:var(--sx2-txt);margin-bottom:12px}
+html.sx2:is(.sx2-mem,.sx2-jour) .m7-tabs{gap:8px!important;padding-bottom:10px!important;scrollbar-width:none}
+html.sx2:is(.sx2-mem,.sx2-jour) .m7-tabs::-webkit-scrollbar{display:none}
+html.sx2:is(.sx2-mem,.sx2-jour) .m7-tab{font:600 13.5px/1 'Exo 2',sans-serif!important;letter-spacing:.2px!important;border-radius:999px!important;padding:10px 15px!important;min-height:42px!important;
+  background:var(--sx2-card2)!important;border:1px solid var(--sx2-line)!important;color:var(--sx2-mut)!important}
+html.sx2:is(.sx2-mem,.sx2-jour) .m7-tab[aria-selected=true]{background:#eef2ff!important;color:#0b0e18!important;border-width:2px!important;font-weight:700!important}
+html.sx2:is(.sx2-mem,.sx2-jour) .m7-kpis{gap:10px!important;margin:14px 0!important}
+html.sx2:is(.sx2-mem,.sx2-jour) .m7-kpi{background:var(--sx2-card2)!important;border:1px solid var(--sx2-line)!important;border-radius:16px!important;padding:13px 14px!important;text-align:left!important}
+html.sx2:is(.sx2-mem,.sx2-jour) .m7-kpi b{font:800 23px/1.1 'Exo 2',sans-serif!important;letter-spacing:.2px}
+html.sx2:is(.sx2-mem,.sx2-jour) .m7-kpi span{display:block;margin-top:4px;font:500 13px/1.3 'Exo 2',sans-serif!important;letter-spacing:0!important;color:var(--sx2-mut)!important}
+html.sx2:is(.sx2-mem,.sx2-jour) .m7-row{gap:10px!important;margin:10px 0}
+html.sx2:is(.sx2-mem,.sx2-jour) .m7-btn{font:600 14px/1 'Exo 2',sans-serif!important;letter-spacing:.2px!important;border-radius:14px!important;padding:12px 16px!important;min-height:44px!important;
+  background:#1a2238!important;border:1px solid #2f3a5c!important;color:var(--sx2-txt)!important;display:inline-flex;align-items:center;gap:6px}
+html.sx2:is(.sx2-mem,.sx2-jour) .m7-btn[data-m7=add]{background:#1d4ed8!important;border-color:#1d4ed8!important;color:#fff!important}
+html.sx2:is(.sx2-mem,.sx2-jour) .m7-btn.warn{background:#2a141b!important;border-color:#6b2a35!important;color:#ff8a96!important}
+html.sx2:is(.sx2-mem,.sx2-jour) .m7-btn:active{transform:scale(.97)}
+html.sx2:is(.sx2-mem,.sx2-jour) .m7-note{font:400 13.5px/1.55 'Exo 2',sans-serif!important;color:var(--sx2-mut)!important;margin:10px 0!important}
+html.sx2:is(.sx2-mem,.sx2-jour) .m7-bar{height:6px!important;border-radius:999px!important;background:#1b2238!important}
+html.sx2:is(.sx2-mem,.sx2-jour) .m7-bar i{border-radius:999px}
+html.sx2:is(.sx2-mem,.sx2-jour) .m7-form{gap:8px!important;margin:16px 0 6px!important}
+html.sx2:is(.sx2-mem,.sx2-jour) .m7-form label{font:600 12.5px/1.3 'Exo 2',sans-serif!important;letter-spacing:.2px!important;color:#a9b2cf!important;margin-top:4px}
+html.sx2:is(.sx2-mem,.sx2-jour) .m7-item{background:var(--sx2-card2)!important;border:1px solid var(--sx2-line);border-left:4px solid;border-radius:14px!important;padding:13px 15px!important;margin-bottom:10px!important;
+  font:400 15px/1.55 'Exo 2',sans-serif!important;color:var(--sx2-txt)!important;overflow-wrap:anywhere}
+html.sx2:is(.sx2-mem,.sx2-jour) .m7-item .m7-meta{font:400 12.5px/1.4 'Exo 2',sans-serif!important;color:var(--sx2-mut)!important;gap:10px!important;margin-top:8px!important}
+html.sx2:is(.sx2-mem,.sx2-jour) .m7-x{min-width:40px;min-height:40px;border-radius:12px!important;font-size:17px!important;color:#8d96b3!important;padding:6px 10px!important}
+html.sx2:is(.sx2-mem,.sx2-jour) .m7-item{position:relative;padding-right:96px!important;border-top-color:var(--sx2-line)!important;border-right-color:var(--sx2-line)!important;border-bottom-color:var(--sx2-line)!important}
+html.sx2:is(.sx2-mem,.sx2-jour) .m7-item .m7-x{position:absolute;top:6px}
+html.sx2:is(.sx2-mem,.sx2-jour) .m7-item .m7-x[data-m7=pin]{right:50px}
+html.sx2:is(.sx2-mem,.sx2-jour) .m7-item .m7-x[data-m7=del]{right:6px}
+html.sx2:is(.sx2-mem,.sx2-jour) .m7-hit{font:400 14.5px/1.5 'Exo 2',sans-serif!important;color:var(--sx2-txt);padding:10px 0!important;border-bottom:1px solid var(--sx2-line)!important}
+html.sx2:is(.sx2-mem,.sx2-jour) .m7-hit b{font:700 12.5px 'Exo 2',sans-serif!important;letter-spacing:.2px!important}
+
+/* ── nx: проекты, задачи, мой день, журнал, финансы ── */
+html.sx2:is(.sx2-mem,.sx2-jour) .nx-cards{gap:10px!important;margin:6px 0 16px!important}
+html.sx2:is(.sx2-mem,.sx2-jour) .nx-card{background:var(--sx2-card2)!important;border:1px solid var(--sx2-line)!important;border-radius:16px!important;padding:13px 14px!important}
+html.sx2:is(.sx2-mem,.sx2-jour) .nx-card.ok{border-color:#1f5a46!important}
+html.sx2:is(.sx2-mem,.sx2-jour) .nx-card.hot{border-color:#6b2a35!important}
+html.sx2:is(.sx2-mem,.sx2-jour) .nx-card .k{font:600 12.5px/1.3 'Exo 2',sans-serif!important;letter-spacing:.1px!important;text-transform:none!important;color:var(--sx2-mut)!important}
+html.sx2:is(.sx2-mem,.sx2-jour) .nx-card .v{font:800 22px/1.15 'Exo 2',sans-serif!important;letter-spacing:.2px;color:var(--sx2-txt);margin-top:6px!important;font-variant-numeric:tabular-nums}
+html.sx2:is(.sx2-mem,.sx2-jour) .nx-card .s{font:400 12.5px/1.4 'Exo 2',sans-serif!important;color:var(--sx2-mut)!important;margin-top:4px!important}
+html.sx2:is(.sx2-mem,.sx2-jour) .nx-grid2{gap:10px!important}
+html.sx2:is(.sx2-mem,.sx2-jour) .nx-row{gap:10px!important;margin-top:10px!important}
+html.sx2:is(.sx2-mem,.sx2-jour) .nx-tab{font:600 13.5px/1 'Exo 2',sans-serif!important;letter-spacing:.2px!important;border-radius:999px!important;padding:10px 15px!important;min-height:42px!important;
+  background:var(--sx2-card2)!important;border:1px solid var(--sx2-line)!important;color:var(--sx2-mut)!important}
+html.sx2:is(.sx2-mem,.sx2-jour) .nx-tab.on{background:#eef2ff!important;color:#0b0e18!important;border-color:#eef2ff!important}
+html.sx2:is(.sx2-mem,.sx2-jour) .nx-mini{font:600 13px/1 'Exo 2',sans-serif!important;letter-spacing:.2px!important;border-radius:12px!important;padding:10px 12px!important;min-height:40px!important;
+  background:#1a2238!important;border:1px solid #2f3a5c!important;color:var(--sx2-txt)!important}
+html.sx2:is(.sx2-mem,.sx2-jour) select.nx-mini{min-height:40px!important;padding:8px 10px!important}
+html.sx2:is(.sx2-mem,.sx2-jour) .nx-item{background:var(--sx2-card2)!important;border:1px solid var(--sx2-line)!important;border-radius:16px!important;padding:14px 15px!important;margin-bottom:10px!important}
+html.sx2:is(.sx2-mem,.sx2-jour) .nx-item h4{font:700 16px/1.35 'Exo 2',sans-serif!important;letter-spacing:.1px!important;color:var(--sx2-txt)!important;text-transform:none!important}
+html.sx2:is(.sx2-mem,.sx2-jour) .nx-item p{font:400 14.5px/1.55 'Exo 2',sans-serif!important;color:#c3c9de!important;margin-top:6px!important}
+html.sx2:is(.sx2-mem,.sx2-jour) .nx-item p b{color:var(--sx2-txt)}
+html.sx2:is(.sx2-mem,.sx2-jour) .nx-meta{font:400 12.5px/1.4 'Exo 2',sans-serif!important;color:var(--sx2-mut)!important;gap:10px!important;margin-top:8px!important;align-items:center}
+html.sx2:is(.sx2-mem,.sx2-jour) .nx-chip{font:600 11.5px/1 'Exo 2',sans-serif!important;letter-spacing:.2px!important;border-radius:999px!important;padding:5px 10px!important}
+html.sx2:is(.sx2-mem,.sx2-jour) .nx-day{font:700 14px/1.3 'Exo 2',sans-serif!important;letter-spacing:.1px!important;color:#9fb4ff!important;border-bottom:1px solid var(--sx2-line)!important;margin:20px 0 10px!important;padding-bottom:8px!important}
+html.sx2:is(.sx2-mem,.sx2-jour) .nx-x{min-width:40px;min-height:40px!important;border-radius:12px!important;color:#8d96b3!important;font-size:17px!important}
+html.sx2:is(.sx2-mem,.sx2-jour) .nx-note{font:400 13.5px/1.55 'Exo 2',sans-serif!important;color:var(--sx2-mut)!important;margin:8px 0 14px!important}
+html.sx2:is(.sx2-mem,.sx2-jour) .nx-warn{border-left:3px solid #ffb300!important;background:#2a2312;border-radius:0 12px 12px 0;padding:10px 12px!important;color:#e3cf9e!important}
+html.sx2:is(.sx2-mem,.sx2-jour) .nx-pre{font:400 12.5px/1.55 var(--mono,monospace)!important;background:#0e1322!important;border:1px solid var(--sx2-line);border-radius:12px!important;padding:12px!important}
+html.sx2:is(.sx2-mem,.sx2-jour) .nx-bar{height:6px!important;border-radius:999px!important;background:#1b2238!important}
+html.sx2:is(.sx2-mem,.sx2-jour) .nx-bar i{border-radius:999px}
+/* отметка задачи: круглая галочка, а не тумблер */
+html.sx2:is(.sx2-mem,.sx2-jour) .nx-item input[type=checkbox]:not(.sw input){width:26px;height:26px;margin:1px 0 0!important;border-radius:9px;border:2px solid #4a5578;background:transparent}
+html.sx2:is(.sx2-mem,.sx2-jour) .nx-item input[type=checkbox]:not(.sw input)::before{width:7px;height:13px;left:7px;top:2px;border-radius:0;background:transparent;border:solid transparent;border-width:0 3px 3px 0;transform:rotate(45deg)}
+html.sx2:is(.sx2-mem,.sx2-jour) .nx-item input[type=checkbox]:not(.sw input):checked{background:#1d4ed8;border-color:#1d4ed8}
+html.sx2:is(.sx2-mem,.sx2-jour) .nx-item input[type=checkbox]:not(.sw input):checked::before{transform:rotate(45deg);background:transparent;border-color:#fff}
+
+/* ── Мій день, Фінанси ── */
+html.sx2:is(.sx2-mem,.sx2-jour) #ledger-balance{font:800 30px/1.15 'Exo 2',sans-serif!important;color:var(--sx2-txt)!important;margin-top:6px;font-variant-numeric:tabular-nums}
+html.sx2:is(.sx2-mem,.sx2-jour) .canon-card span{font:500 14px 'Exo 2',sans-serif;color:var(--sx2-mut)}
+
+/* ── Save, Словник, DreamLayer ── */
+html.sx2:is(.sx2-mem,.sx2-jour) .sx-tab-actions{gap:6px}
+html.sx2:is(.sx2-mem,.sx2-jour) .sx-tab-act{font:600 12.5px/1 'Exo 2',sans-serif!important;letter-spacing:.2px!important;border-radius:999px!important;padding:8px 12px!important;min-height:38px;
+  background:var(--sx2-card2)!important;border:1px solid var(--sx2-line)!important;color:var(--sx2-mut)!important;text-transform:none!important}
+html.sx2:is(.sx2-mem,.sx2-jour) .save-meta{font:500 12.5px/1.4 'Exo 2',sans-serif!important;color:var(--sx2-mut)!important;opacity:1!important}
+html.sx2:is(.sx2-mem,.sx2-jour) .save-copy{font:400 15px/1.6 'Exo 2',sans-serif!important;color:var(--sx2-txt)!important}
+html.sx2:is(.sx2-mem,.sx2-jour) .definition{padding:14px 0!important;border-bottom:1px solid var(--sx2-line)!important}
+html.sx2:is(.sx2-mem,.sx2-jour) .definition strong{font:700 15.5px/1.3 'Exo 2',sans-serif!important;color:#8fd7ff!important}
+html.sx2:is(.sx2-mem,.sx2-jour) .definition p{margin-top:5px!important}
+html.sx2:is(.sx2-mem,.sx2-jour) .dream-s{font:600 12.5px/1 'Exo 2',sans-serif!important;letter-spacing:.3px!important;border-radius:999px!important;padding:9px 14px!important;background:var(--sx2-card2)!important;border:1px solid var(--sx2-line)!important}
+html.sx2:is(.sx2-mem,.sx2-jour) #tab-dream label:not(.lbl){font:500 13.5px 'Exo 2',sans-serif!important;letter-spacing:0!important;color:var(--sx2-mut)!important;display:inline-flex;align-items:center;gap:10px}
+html.sx2:is(.sx2-mem,.sx2-jour) #tab-dream label:not(.lbl) span{font:inherit!important}
+html.sx2:is(.sx2-mem,.sx2-jour) #tab-dream div:not([class]):not([id]){font:400 14px/1.55 'Exo 2',sans-serif!important;color:var(--sx2-mut)!important}
+html.sx2:is(.sx2-mem,.sx2-jour) #dream-out{font:400 14.5px/1.6 'Exo 2',sans-serif;color:var(--sx2-txt)}
