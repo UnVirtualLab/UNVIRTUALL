@@ -1,6 +1,6 @@
 {
   "name": "unvirtuall-sintes-core",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Unvirtuall · Sintes Core — модульные исходники и сборка в один HTML",
   "type": "module",
@@ -8,6 +8,6 @@
     "check": "node tools/check.mjs",
     "build": "node tools/build.mjs",
     "catalog": "node tools/catalog.mjs",
-    "test": "node tools/check.mjs && node tools/build.mjs --check releases/UNVIRTUALL-SINTES_CORE_0.1.0.html"
+    "test": "node tools/check.mjs && node tools/build.mjs"
   }
 }

@@ -1,7 +1,7 @@
 # Модули Sintes Core
 
 Порядок = порядок загрузки (важен: модули — классические скрипты с общими глобальными объектами).
-Всего: 96 (76 JS, 20 CSS), 2608.3 KB. Описания — первая строка комментария автора в модуле (CLAIM, не проверка).
+Всего: 96 (76 JS, 20 CSS), 2617.1 KB. Описания — первая строка комментария автора в модуле (CLAIM, не проверка).
 
 | # | файл | id | строк | KB | описание |
 |---|---|---|---|---|---|
@@ -12,7 +12,7 @@
 | 5 | `modules/005-synthes-2-4-tema-interfeisa.js` | — | 51 | 2.4 | SYNTHES 2.4 · тема интерфейса (4 цветовые схемы) |
 | 6 | `modules/006-strahovka-splesh-uhodit-dazhe-esli.js` | — | 3 | 0.4 | страховка: сплэш уходит даже если основной скрипт не стартовал. |
 | 7 | `modules/007-sx-qr-kompaktnyi-qr-koder.js` | — | 276 | 10.1 | SX_QR — компактный QR-кодер (Model 2, byte mode, ECC M, версии 1..10). |
-| 8 | `modules/008-synthes-one-iadro.js` | — | 2489 | 159.0 | SYNTHES ONE — ЯДРО |
+| 8 | `modules/008-synthes-one-iadro.js` | — | 2490 | 164.8 | SYNTHES ONE — ЯДРО |
 | 9 | `modules/009-katalogi-modelei-svereny-s-dokumentatsie.js` | — | 636 | 61.5 | Каталоги моделей сверены с документацией провайдеров 15.08.2026. |
 | 10 | `modules/010-sintez-voice-media-v230.js` | `#sintez-voice-media-v230` | 1627 | 89.7 | SYNTHES ONE · VOICE LINK + MEDIA INGEST |
 | 11 | `modules/011-canon-runtime.js` | `#canon-runtime` | 263 | 49.4 | SINTEZ CANON UI v1.1 — navigation and local workspace, no provider wrapper. |
@@ -91,7 +91,7 @@
 | 84 | `styles/084-sx-style-layer-css.css` | `#sx-style-layer-css` | 38 | 4.4 | SXSTYLE · схемы, план, горизонтальные таблицы в Диалоге |
 | 85 | `modules/085-sx-style-layer.js` | `#sx-style-layer` | 502 | 39.2 | SYNTHES CORE · SXSTYLE — СЛОЙ «СТИЛЬ ОТВЕТА»  v1.0.0 |
 | 86 | `modules/086-sx-core-modules.js` | `#sx-core-modules` | 816 | 82.5 | Unvirtuall · SYNTHES CORE · ЯДРО CORE  v1.0.0 |
-| 87 | `modules/087-sx-core-prism.js` | `#sx-core-prism` | 314 | 28.0 | Unvirtuall · SYNTHES CORE · PRISM v1.0.0  «ДЕЛЕГИРОВАНИЕ СИСТЕМНОГО ПРОМПТА» |
+| 87 | `modules/087-sx-core-prism.js` | `#sx-core-prism` | 318 | 31.1 | Unvirtuall · SYNTHES CORE · PRISM v1.0.0  «ДЕЛЕГИРОВАНИЕ СИСТЕМНОГО ПРОМПТА» |
 | 88 | `modules/088-sx-core-physis.js` | `#sx-core-physis` | 384 | 31.7 | Unvirtuall · SYNTHES CORE · PHYSIS v0.1.0  «ФИЗИКОПОДОБНАЯ МОДЕЛЬ СОСТОЯНИЯ» |
 | 89 | `styles/089-sx-core-css.css` | `#sx-core-css` | 64 | 7.3 | CORE · картка ядра (CORE · Субʼєкт) і рушій відповіді (Амплуа) |
 | 90 | `styles/090-sx-debug-002.css` | `#sx-debug-002` | 12 | 0.9 | SYNTHES CORE 0.0.2 · DEBUG FIXES (CSS) |

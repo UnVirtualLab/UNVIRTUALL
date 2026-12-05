@@ -26,7 +26,7 @@ MODULES.md        каталог модулей
 ```bash
 npm run check        # быстрая проверка модулей
 npm run build        # сборка в dist/
-npm test             # check + сборка, побайтно сверенная с releases/…0.1.0.html
+npm test             # check + сборка
 ```
 
 Чтобы запустить модульную версию, открой `src/index.html` через любой локальный HTTP-сервер, например `python3 -m http.server -d src`.

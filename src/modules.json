@@ -75,8 +75,8 @@
   "tag": "script",
   "id": null,
   "srcLine": 1769,
-  "bytes": 162805,
-  "lines": 2489,
+  "bytes": 168769,
+  "lines": 2490,
   "note": "SYNTHES ONE — ЯДРО"
  },
  {
@@ -865,8 +865,8 @@
   "tag": "script",
   "id": "sx-core-prism",
   "srcLine": 28544,
-  "bytes": 28706,
-  "lines": 314,
+  "bytes": 31797,
+  "lines": 318,
   "note": "Unvirtuall · SYNTHES CORE · PRISM v1.0.0  «ДЕЛЕГИРОВАНИЕ СИСТЕМНОГО ПРОМПТА»"
  },
  {
